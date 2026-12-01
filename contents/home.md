@@ -23,9 +23,7 @@ I am a Master's student in Electronic Information (Applied AI Track) at Southeas
 My research interests lie in LLM Efficient Inference, LLM Serving Systems, Speculative Decoding, and Agent.
 
 #### Contact
-
 Email: yq.yiqiu@gmail.com
-
 
 #### Research Interests
 LLM Efficient Inference; LLM Serving Systems; Speculative Decoding; Agent

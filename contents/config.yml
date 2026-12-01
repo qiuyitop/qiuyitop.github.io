@@ -26,8 +26,8 @@ sections:
     nav: PROJECTS
     title: PROJECTS
     icon: bi-code-square
-  - id: cv
-    nav: CV
+  - id: education
+    nav: EDUCATION
     title: EDUCATION & EXPERIENCE
     icon: bi-person-badge
   - id: awards
