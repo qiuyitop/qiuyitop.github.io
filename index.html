@@ -119,72 +119,75 @@
             </ul>
         </section>
 
+        <!-- Research Experience -->
         <section id="research">
             <h2>Research Experience</h2>
             <ul class="timeline">
-              <li>
-                <span class="tl-date">2022.07 – 2024.05</span>
+            <li>
+                <span class="tl-date">Jul. 2022 – May 2024</span>
                 <div class="tl-body">
-                  <b>Computer Vision Algorithms for Rooftop Photovoltaic Assessment</b>
-                  <ul class="tl-bullets">
-                    <li>Proposed an attention-based multi-model fusion method, improving accuracy, precision, recall, and F1 by 1.12%, 2.71%, 0.77%, and 1.74%, filtering 52% of invalid frames from 1.57M satellite images of Jiangsu.</li>
-                    <li>Applied ACmix-SegFormer extractor to map 305.81 km² of Nanjing rooftops (292.03 km² available for PV), boosting mIoU by 6.49% and mean accuracy by 2.4%.</li>
-                    <li>Estimated radiation, installed capacity, generation, and carbon-reduction potential using data-correction assessment.</li>
-                    <li>Published first-author paper at CIEEC 2024; forms the foundation of M.S. thesis.</li>
-                  </ul>
+                <b>Computer Vision Algorithms for Rooftop Photovoltaic Assessment</b>
+                <ul class="tl-bullets">
+                    <li>Proposed a novel attention-based multi-model fusion algorithm, achieving improvements of 1.12%, 2.71%, 0.77%, and 1.74% in accuracy, precision, recall, and F1-score, respectively. Filtered out 52% of the invalid images from 1.57 million satellite images of Jiangsu Province.</li>
+                    <li>Introduced an ACmix-SegFormer-based algorithm, achieving improvements of 6.49% in mIoU and 2.4% in mean accuracy. Identified a total building rooftop area of 305.81 km² in Nanjing City, which includes 13.78 km² of already installed photovoltaic area and 292.03 km² of available rooftop area.</li>
+                    <li>Formulated a data-correction-based method for assessing building rooftop photovoltaic potential. Evaluated the solar radiation potential, installed capacity potential, power generation potential, and carbon reduction potential of Jiangsu Province.</li>
+                    <li><b>Outcome:</b> Published a first-author academic paper in CIEEC 2024, and completed a Master’s thesis.</li>
+                </ul>
                 </div>
-              </li>
-              <li>
-                <span class="tl-date">2022.09 – 2022.12</span>
+            </li>
+            <li>
+                <span class="tl-date">Sept. 2022 – Dec. 2022</span>
                 <div class="tl-body">
-                  <b>Multi-Modal Fusion for Building Function and Roof Morphology</b>
-                  <ul class="tl-bullets">
-                    <li>Improved SegFormer roof extraction by 0.21% mean accuracy, 0.91% overall accuracy, and 2.83% mIoU.</li>
-                    <li>Fused modalities to recognize 4 building functions and 4 roof types to determine optimal PV storage configurations.</li>
-                    <li>Delivered complete project report and operational software platform.</li>
-                  </ul>
+                <b>Multi-Modal Fusion for Building Function and Roof Morphology Recognition</b>
+                <ul class="tl-bullets">
+                    <li>Proposed an improved SegFormer-based method for building roof extraction, achieving improvements of 0.21%, 0.91% and 2.83% in mean accuracy, total accuracy, and mIoU, respectively.</li>
+                    <li>Introduced a multi-modal fusion approach for the collaborative recognition of four building function types (institutional, public, residential, industrial/commercial) and four roof morphology types (color steel tile, concrete, tiled, high-rise residential roofs).</li>
+                    <li>Selected the optimal photovoltaic energy storage configuration based on building function and roof morphology.</li>
+                    <li><b>Outcome:</b> Delivered a comprehensive project closure report and developed an operational software platform.</li>
+                </ul>
                 </div>
-              </li>
-              <li>
-                <span class="tl-date">2022.03 – 2022.06</span>
+            </li>
+            <li>
+                <span class="tl-date">Mar. 2022 – Jun. 2022</span>
                 <div class="tl-body">
-                  <b>Branch-and-Bound Search Tree Optimization for MILP</b>
-                  <ul class="tl-bullets">
-                    <li>Added CBAM block to 1D-CNN TreeGate model for candidate-variable selection, improving accuracy from 74.36% to 80.82% on unseen heterogeneous test data.</li>
-                    <li>Rebuilt PyTorch batching pipeline, boosting GPU utilization from ~20% to >80%.</li>
-                    <li>Reimplemented tree-parameterization baselines for comprehensive generalization benchmarking.</li>
-                  </ul>
+                <b>Branch-and-Bound Search Tree Optimization for MILP</b>
+                <ul class="tl-bullets">
+                    <li>Introduced a CBAM attention mechanism into a 1D-CNN TreeGate framework for dynamic candidate-variable selection in MILP branch-and-bound search trees, improving variable-selection prediction accuracy by 6.46% (from 74.36% to 80.82%) on an unseen heterogeneous test set.</li>
+                    <li>Restructured the PyTorch data pipeline to overcome batch-training bottlenecks caused by variable candidate set sizes; boosted GPU compute utilization from 20% to over 80% via dynamic tensor concatenation and parallel computation.</li>
+                    <li>Reimplemented state-of-the-art tree-parameterization algorithms, systematically evaluating and validating model generalization and branching efficiency across diverse heterogeneous MILP instances.</li>
+                </ul>
                 </div>
-              </li>
+            </li>
             </ul>
         </section>
-
+  
+        <!-- Selected Projects -->
         <section id="projects">
             <h2>Selected Projects</h2>
             <ul class="timeline">
-              <li>
-                <span class="tl-date">2026.08 – Present</span>
+            <li>
+                <span class="tl-date">Aug. 2026 – Present</span>
                 <div class="tl-body">
-                  <b>Efficient LLM Inference and Speculative Decoding</b>
-                  <ul class="tl-bullets">
-                    <li>Reproduced EAGLE-3 with Llama-3.1-8B-Instruct on vLLM 0.27.1, benchmarking throughput, latency, and token acceptance.</li>
-                    <li>Built <code>vllm-eagle3-bench</code> to capture step-level acceptance (k=3) and replay alternative k schedules offline.</li>
-                    <li>Investigated first-draft-token acceptance dynamics and how early-position acceptance constrains tree verification depth.</li>
-                  </ul>
+                <b>Efficient LLM Inference & Speculative Decoding Evaluation</b>
+                <ul class="tl-bullets">
+                    <li>Reproduced EAGLE-3 using Llama-3.1-8B-Instruct on vLLM (v0.27.1), evaluating system throughput, latency, and token acceptance statistics across diverse workload settings.</li>
+                    <li>Developed an offline replay framework (<code>vllm-eagle3-bench</code>) to log step-by-step acceptance metrics from single-concurrency k=3 runs and replay multiple <i>k</i>-scheduling policies offline, enabling direct controller comparisons without re-running LLM serving engines.</li>
+                    <li>Conducting preliminary experiments on first-draft-token acceptance, analyzing early-position acceptance rates and their direct impact on achievable tree verification depth.</li>
+                </ul>
                 </div>
-              </li>
-              <li>
-                <span class="tl-date">2026.03 – 2026.08</span>
+            </li>
+            <li>
+                <span class="tl-date">Mar. 2026 – Aug. 2026</span>
                 <div class="tl-body">
-                  <b>Knowledge-Grounded Dual-Mode Agent and GraphRAG</b>
-                  <ul class="tl-bullets">
-                    <li>Built stateful LangGraph agent featuring reactive and deliberative chain-of-thought modes over retrieval and tool loops.</li>
-                    <li>Combined BM25 + dense search with Docling layout parsing, parent-child chunking, and dual-granularity GraphRAG.</li>
-                    <li>Integrated tools via FastMCP server with schema injection and context validation to mitigate hallucinations.</li>
-                    <li>Implemented MD5 knowledge-base versioning and regression suite for recall and latency evaluation.</li>
-                  </ul>
+                <b>Knowledge-Grounded Dual-Mode Agent & GraphRAG Platform</b>
+                <ul class="tl-bullets">
+                    <li>Engineered an integrated stateful agent platform combining LangGraph dual-mode cognitive reasoning (Reactive vs. Deliberative CoT) with a hybrid retrieval engine, forming a closed loop from retrieval to tool execution.</li>
+                    <li>Built a dual-channel recall pipeline (BM25 sparse + dense vector) featuring Docling layout parsing and parent-child chunking, integrating GraphRAG for multi-granularity (Local/Global) context QA.</li>
+                    <li>Integrated FastMCP server protocols for standardized tool execution (SQL querying, web search, APIs); applied dynamic schema injection and context boundary verification to eliminate hallucination.</li>
+                    <li>Implemented MD5-hashed knowledge base versioning and constructed automated regression testing pipelines to benchmark retrieval recall and end-to-end system latency.</li>
+                </ul>
                 </div>
-              </li>
+            </li>
             </ul>
         </section>
 
