@@ -19,18 +19,22 @@ sections:
     title: Yi Qiu&ensp;|&ensp;邱意 # 这里改成你的名字
     href: '#page-top'
   - id: publications
-    nav: PUBLICATIONS
-    title: PUBLICATIONS
+    nav: Publications
+    title: Publications
     icon: bi-file-text-fill
+  - id: research-experience
+    nav: Research Experience
+    title: Research Experience
+    icon: bi-file-text-fill
+  - id: education
+    nav: Education
+    title: Education
+    icon: bi-person-badge
   - id: projects
     nav: PROJECTS
     title: PROJECTS
     icon: bi-code-square
-  - id: education
-    nav: EDUCATION
-    title: EDUCATION & EXPERIENCE
-    icon: bi-person-badge
   - id: awards
-    nav: AWARDS
-    title: AWARDS
+    nav: Honors & Awards
+    title: Honors & Awards
     icon: bi-award-fill
