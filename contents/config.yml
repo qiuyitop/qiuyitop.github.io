@@ -1,5 +1,5 @@
-title: User Name's Homepage
-page-top-title: User Name
+title: Yi Qiu's Homepage
+page-top-title: Yi Qiu
 top-section-bg-text: Computer Science
 backgrounds:
   - static/assets/background/background_0.jpeg
@@ -16,12 +16,20 @@ license-link:
 sections:
   - id: home
     nav: HOME
-    title: User Name&ensp;|&ensp;姓名
-    href: '#page-top' # Default to '#<id>' if not specified
+    title: Yi Qiu&ensp;|&ensp;邱意 # 这里改成你的名字
+    href: '#page-top'
   - id: publications
     nav: PUBLICATIONS
     title: PUBLICATIONS
     icon: bi-file-text-fill
+  - id: projects
+    nav: PROJECTS
+    title: PROJECTS
+    icon: bi-code-square
+  - id: cv
+    nav: CV
+    title: EDUCATION & EXPERIENCE
+    icon: bi-person-badge
   - id: awards
     nav: AWARDS
     title: AWARDS
