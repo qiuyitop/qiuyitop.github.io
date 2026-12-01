@@ -378,8 +378,6 @@ p {
     font-size: 15px;
     line-height: 1.5;
 }
-
-/* 个人头像 / 照片圆形样式 */
 .avatar {
     width: 160px;               /* 1. 设置固定宽度 */
     height: 160px;              /* 2. 设置与宽度相等的固定高度 */
