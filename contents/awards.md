@@ -1,12 +1,11 @@
+**Competition Awards**
+- **National Gold Award**, China International College Students' Innovation Competition (2023)
+- **National Second Prize**, "Huawei Cup" China Graduate Mathematical Modeling Contest (2021)
+- **Provincial Champion**, China International "Internet+" College Students' Innovation and Entrepreneurship Competition (2023)
+- **Gold Award**, "Anniversary Cup" Southeast University College Students' Innovation and Entrepreneurship Competition (2023)
 
-- Outstanding Graduate Award (CUMT), 2025.
-
-- National Scholarship for Graduate Students (Ministry of Education, China), 2024.
-
-- First-Prize Graduate Academic Scholarship (CUMT), 2023 & 2024.
-
-- Outstanding Undergraduate Thesis Award (Jiangsu, China), 2022.
-
-- First-Prize Corporate Scholarship (CUMT), 2020.
-
-- First-Prize Undergraduate Academic Scholarship (CUMT), 2019.
+**Scholarships & Honors**
+- Outstanding Graduate Award (Top 10%)
+- Academic Innovation Award (Top 5%)
+- Merit Graduate Student Award (Top 10%)
+- First-Class Scholarship (Top 10%)
