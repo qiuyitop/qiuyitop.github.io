@@ -1,148 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Academic Webpage" />
-    <meta name="author" content="senli1073" />
-    <title id="title"></title>
-
-    <!-- Icon -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Yi Qiu — LLM inference, speculative decoding, and agents." />
+    <meta name="author" content="Yi Qiu" />
+    <title>Yi Qiu</title>
     <link rel="icon" type="image/x-icon" href="static/assets/favicon.ico" />
-
-    <!-- Bootstrap icons-->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-
-    <!-- Google fonts-->
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500;1,600;1,700&amp;display=swap"
-        rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;1,400&amp;display=swap"
-        rel="stylesheet" />
-
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link type="text/css" href="static/css/main.css" rel="stylesheet" />
-
-    <!-- Bootstrap core JS-->
-    <script type="text/javascript" src="static/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Markdown -->
-    <script type="text/javascript" src="static/js/marked.min.js"></script>
-
-    <!-- Mathematics -->
-    <script>
-        // See https://docs.mathjax.org/en/latest/index.html for more details.
-        MathJax = {
-            tex: {
-                packages: {},              // extensions to use
-                inlineMath: [              // start/end delimiter pairs for in-line math
-                    ['$', '$'],
-                    ['\\(', '\\)']
-                ],
-                displayMath: [             // start/end delimiter pairs for display math
-                    ['$$', '$$'],
-                    ['\\[', '\\]']
-                ],
-                processEscapes: false,      // use \$ to produce a literal dollar sign
-                processEnvironments: true, // process \begin{xxx}...\end{xxx} outside math mode
-                processRefs: true,         // process \ref{...} outside of math mode
-                digits: /^(?:[0-9]+(?:\{,\}[0-9]{3})*(?:\.[0-9]*)?|\.[0-9]+)/,    // pattern for recognizing numbers
-                tags: 'all',              // or 'ams' or 'all'
-                tagSide: 'right',          // side for \tag macros
-                tagIndent: '0.8em',        // amount to indent tags
-                useLabelIds: true,         // use label name rather than tag for ids
-                maxMacros: 10000,          // maximum number of macro substitutions per expression
-                maxBuffer: 5 * 1024,       // maximum size for the internal TeX string (5K)
-                // baseURL:                   // URL for use with links to tags (when there is a <base> tag in effect)
-                // (document.getElementsByTagName('base').length === 0) ? '' : String(document.location).replace(/#.*$/, ''),
-                formatError:               // function called when TeX syntax errors occur
-                    (jax, err) => jax.formatError(err)
-            }
-        };
-    </script>
-    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-    
-    <!-- Core JS-->
-    <script type="text/javascript" src="static/js/scripts.js"></script>
-    <script type="text/javascript" src="static/js/js-yaml.min.js"></script>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="static/css/main.css" />
 </head>
-
-<body id="page-top" class="site-loading">
-    <div id="page-skeleton" class="page-skeleton" aria-hidden="true">
-        <div class="skeleton-section skeleton-section-light">
-            <div class="container px-5">
-                <div class="skeleton-block skeleton-section-title"></div>
-                <div class="skeleton-block skeleton-line skeleton-line-long"></div>
-                <div class="skeleton-block skeleton-line"></div>
-                <div class="skeleton-block skeleton-line skeleton-line-short"></div>
-            </div>
-        </div>
-        <div class="skeleton-section skeleton-section-gray">
-            <div class="container px-5">
-                <div class="skeleton-block skeleton-section-title"></div>
-                <div class="skeleton-block skeleton-line skeleton-line-long"></div>
-                <div class="skeleton-block skeleton-line"></div>
-                <div class="skeleton-block skeleton-line skeleton-line-short"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Navigation-->
-    <nav class="header navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
-        <div class="container px-5">
-            <a id="page-top-title" class="navbar-brand fw-bold" href="#page-top">&nbsp;</a>
-            <!-- <a href="#page-top"><img src="static/assets/img/CUMT_LOGO.svg" style="width: 11rem;"></a> -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
-                aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                MENU
-                <i class="bi-list"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul id="navbar-items" class="navbar-nav ms-auto me-4 my-3 my-lg-0"></ul>
+<body id="top">
+    <nav class="site-nav" aria-label="Primary">
+        <div class="nav-inner">
+            <a class="nav-brand" href="#top">Yi Qiu</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+            <div class="nav-links" id="nav-links">
+                <a href="#top">Home</a>
+                <a href="#publications">Publications</a>
+                <a href="#research">Research</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#honors">Honors</a>
             </div>
         </div>
     </nav>
 
-    <!-- Top Section -->
-    <section class="top-section" id="top-section">
-        <div class="top-section-bg top-section-bg-active" aria-hidden="true"></div>
-        <div class="top-section-bg" aria-hidden="true"></div>
-        <div class="top-section-content">
-            <div class="container px-5">
-                <h2 id="top-section-bg-text" class="text-white display-3 lh-1 font-alt"></h2>
+    <main class="page">
+        <header class="hero">
+            <div class="hero-photo">
+                <img src="static/assets/img/photo.png" alt="Yi Qiu">
             </div>
-        </div>
-    </section>
-    <!-- Top Section -->
-
-    <!-- Photo -->
-    <div class="container px-5">
-        <div id="avatar">
-            <img class="shadow" src="static/assets/img/photo.png" alt="Profile photo">
-        </div>
-    </div>
-    <!-- Photo -->
-    
-    <main id="sections"></main>
-
-
-    <!-- Footer-->
-    <footer class="bg-bottom text-center py-5">
-        <div class="container px-5">
-            <div class="text-white-50 small">
-                <div id="copyright-text" class="mb-2"></div>
-                <a id="github-link" href="https://github.com/username">Github</a>
-                <span class="mx-1">&middot;</span>
-                <a id="license-link" href="https://github.com/username/username.github.io/blob/main/LICENSE">License</a>
+            <div class="hero-text">
+                <h1>Yi Qiu</h1>
+                <p class="hero-zh">邱意</p>
+                <div class="hero-meta">
+                    <b>M.S., Electronic Information</b><br>
+                    Applied AI<br>
+                    Southeast University, Nanjing<br>
+                    <table class="hero-email">
+                        <tr>
+                            <td><b>Email</b>:&nbsp;</td>
+                            <td><a class="email" href="mailto:yq.yiqiu@gmail.com">yq.yiqiu@gmail.com</a></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="hero-links">
+                    <a href="https://github.com/qiuytop" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                </div>
             </div>
-        </div>
+        </header>
+
+        <section id="about">
+            <h2>About</h2>
+            <p>I received the M.S. degree in Electronic Information (Applied AI) from <a href="https://www.seu.edu.cn/" target="_blank" rel="noopener">Southeast University</a> in 2024, with a GPA of 89.8/100 (3.77/4.0) and a rank of 18/177. I received the B.M. degree in Archival Science from <a href="https://www.hubu.edu.cn/" target="_blank" rel="noopener">Hubei University</a> in 2017.</p>
+            <p class="interests-lead"><b>Research interests:</b> efficient LLM inference, serving systems, speculative decoding, and agents.</p>
+            <ul class="interests">
+                <li><b>Serving.</b> How should a serving stack spend draft tokens? I reproduced EAGLE-3 with Llama-3.1-8B-Instruct on vLLM, and built an offline replay bench so acceptance-length policies can be compared without rerunning the engine.</li>
+                <li><b>Agents.</b> How do retrieval and tools stay in the loop with reasoning? I built a stateful agent that switches between reactive and deliberative traces, recalls context with hybrid search and GraphRAG, and calls tools through MCP.</li>
+                <li><b>Applied perception.</b> Earlier, I estimated rooftop photovoltaic potential from satellite imagery, and studied attention-based variable selection for mixed-integer branch-and-bound.</li>
+            </ul>
+            <p>I am happy to talk about this work. Email me if you want to collaborate or have a question.</p>
+        </section>
+
+        <section id="news">
+            <h2>News</h2>
+            <ul class="news-list">
+                <li><span class="news-date">2026.08</span><span class="news-text">Reproduced EAGLE-3 on vLLM and started an offline replay benchmark for speculative-decoding schedules. <a href="#projects">Details</a></span></li>
+                <li><span class="news-date">2026.03</span><span class="news-text">Built a knowledge-grounded dual-mode agent with hybrid retrieval and GraphRAG.</span></li>
+                <li><span class="news-date">2024</span><span class="news-text">First-author paper on rooftop photovoltaic assessment appeared at <a href="https://doi.org/10.1109/CIEEC60922.2024.10583031" target="_blank" rel="noopener">CIEEC 2024</a>.</span></li>
+                <li><span class="news-date">2023</span><span class="news-text">National Gold Award, China International College Students' Innovation Competition.</span></li>
+                <li><span class="news-date">2021</span><span class="news-text">Co-authored a review of knowledge graphs for smart grids at <a href="https://doi.org/10.1109/iSPEC53008.2021.9736038" target="_blank" rel="noopener">IEEE iSPEC</a>.</span></li>
+            </ul>
+        </section>
+
+        <section id="publications">
+            <h2>Publications</h2>
+            <ul class="pub-list">
+                <li>
+                    <div class="pub-title">Evaluation of Photovoltaic Utilization Potential on Building Rooftops based on Image Recognition</div>
+                    <div class="pub-authors"><b>Yi Qiu</b>, J. Shao, Y. Zhang, T. Qian</div>
+                    <div class="pub-meta"><span class="venue">CIEEC 2024</span></div>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1109/CIEEC60922.2024.10583031" target="_blank" rel="noopener">PDF</a>
+                        <button type="button" aria-expanded="false" aria-controls="cieec-bib">Bib</button>
+                    </div>
+                    <pre id="cieec-bib" class="blockcontent" hidden>@inproceedings{qiu2024rooftop,
+  title={Evaluation of Photovoltaic Utilization Potential on Building Rooftops based on Image Recognition},
+  author={Qiu, Yi and Shao, J. and Zhang, Y. and Qian, T.},
+  booktitle={2024 IEEE 7th International Electrical and Energy Conference (CIEEC)},
+  address={Harbin, China},
+  pages={3864--3869},
+  year={2024},
+  doi={10.1109/CIEEC60922.2024.10583031}
+}</pre>
+                </li>
+                <li>
+                    <div class="pub-title">A Review of the Construction and Application of Knowledge Graphs in Smart Grid</div>
+                    <div class="pub-authors">H. Ding, <b>Yi Qiu</b>, Y. Yang, J. Ma, J. Wang, L. Hua</div>
+                    <div class="pub-meta"><span class="venue">iSPEC 2021</span></div>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1109/iSPEC53008.2021.9736038" target="_blank" rel="noopener">PDF</a>
+                        <button type="button" aria-expanded="false" aria-controls="ispec-bib">Bib</button>
+                    </div>
+                    <pre id="ispec-bib" class="blockcontent" hidden>@inproceedings{ding2021knowledge,
+  title={A Review of the Construction and Application of Knowledge Graphs in Smart Grid},
+  author={Ding, H. and Qiu, Yi and Yang, Y. and Ma, J. and Wang, J. and Hua, L.},
+  booktitle={2021 IEEE Sustainable Power and Energy Conference (iSPEC)},
+  address={Nanjing, China},
+  pages={3770--3775},
+  year={2021},
+  doi={10.1109/iSPEC53008.2021.9736038}
+}</pre>
+                </li>
+            </ul>
+        </section>
+
+        <section id="research">
+            <h2>Research</h2>
+            <ul class="timeline">
+                <li>
+                    <span class="tl-date">2022.07 – 2024.05</span>
+                    <div class="tl-body">
+                        <b>Computer Vision Algorithms for Rooftop Photovoltaic Assessment</b>
+                        <p>Proposed an attention-based multi-model fusion method, improving accuracy, precision, recall, and F1 by 1.12%, 2.71%, 0.77%, and 1.74%, and filtered 52% of invalid frames from 1.57 million satellite images of Jiangsu. An ACmix-SegFormer extractor raised mIoU by 6.49% and mean accuracy by 2.4%, mapping 305.81 km² of Nanjing rooftops, of which 292.03 km² was still available for photovoltaics. A data-correction assessment then estimated radiation, installed capacity, generation, and carbon-reduction potential for the province. First-author paper at CIEEC 2024, and the basis of my master's thesis.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="tl-date">2022.09 – 2022.12</span>
+                    <div class="tl-body">
+                        <b>Multi-Modal Fusion for Building Function and Roof Morphology</b>
+                        <p>Improved SegFormer roof extraction by 0.21% mean accuracy, 0.91% overall accuracy, and 2.83% mIoU. Fused modalities to recognize four building functions and four roof types, then used that pairing to choose a photovoltaic storage configuration. Delivered the project report and a working software platform.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="tl-date">2022.03 – 2022.06</span>
+                    <div class="tl-body">
+                        <b>Branch-and-Bound Search Tree Optimization for MILP</b>
+                        <p>Added a CBAM block to a 1D-CNN TreeGate model for candidate-variable selection, lifting accuracy from 74.36% to 80.82% on an unseen heterogeneous test set. Rebuilt the PyTorch batching path so GPU utilization rose from about 20% to over 80%, and reimplemented tree-parameterization baselines to compare generalization.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section id="projects">
+            <h2>Selected Projects</h2>
+            <ul class="timeline">
+                <li>
+                    <span class="tl-date">2026.08 – Present</span>
+                    <div class="tl-body">
+                        <b>Efficient LLM Inference and Speculative Decoding</b>
+                        <p>Reproduced EAGLE-3 with Llama-3.1-8B-Instruct on vLLM 0.27.1, measuring throughput, latency, and token acceptance across workloads. Built vllm-eagle3-bench to log step-level acceptance from single-concurrency k=3 runs and replay other k schedules offline. Currently looking at first-draft-token acceptance and how early-position acceptance limits tree verification depth.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="tl-date">2026.03 – 2026.08</span>
+                    <div class="tl-body">
+                        <b>Knowledge-Grounded Dual-Mode Agent and GraphRAG</b>
+                        <p>Built a stateful agent in LangGraph with reactive and deliberative chain-of-thought modes, closed over retrieval and tool calls. Recall combines BM25 and dense search, with Docling layout parsing, parent-child chunks, and GraphRAG at local and global granularity. Tools run through a FastMCP server, with schema injection and context checks against hallucination. Knowledge-base versions are MD5-hashed, and a regression suite tracks recall and end-to-end latency.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <ul class="timeline">
+                <li>
+                    <span class="tl-date">2021.09 – 2024.06</span>
+                    <div class="tl-body">
+                        <b>Southeast University</b>, Nanjing
+                        <div class="tl-sub">M.S. in Electronic Information (Applied AI)</div>
+                        <div class="tl-sub">GPA 89.8/100 (3.77/4.0), rank 18/177. First-Class Scholarship (top 10%).</div>
+                    </div>
+                </li>
+                <li>
+                    <span class="tl-date">2013.09 – 2017.06</span>
+                    <div class="tl-body">
+                        <b>Hubei University</b>, Wuhan
+                        <div class="tl-sub">B.M. in Archival Science</div>
+                        <div class="tl-sub">GPA 83.7/100 (3.5/4.0). Coursework included programming, databases, statistics, information security, and web development.</div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section id="honors">
+            <h2>Honors</h2>
+            <ul class="timeline timeline-compact">
+                <li><span class="tl-date">2023</span><div class="tl-body">National Gold Award, China International College Students' Innovation Competition</div></li>
+                <li><span class="tl-date">2023</span><div class="tl-body">Provincial Champion, China International "Internet+" College Students' Innovation and Entrepreneurship Competition</div></li>
+                <li><span class="tl-date">2023</span><div class="tl-body">Gold Award, "Anniversary Cup" Southeast University Innovation and Entrepreneurship Competition</div></li>
+                <li><span class="tl-date">2021</span><div class="tl-body">National Second Prize, "Huawei Cup" China Graduate Mathematical Modeling Contest</div></li>
+                <li><span class="tl-date">2024</span><div class="tl-body">Outstanding Graduate Award (top 10%), Academic Innovation Award (top 5%), Merit Graduate Student Award (top 10%)</div></li>
+            </ul>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <ul class="timeline timeline-compact">
+                <li><span class="tl-date">Languages</span><div class="tl-body">C/C++, CUDA, Python, Linux</div></li>
+                <li><span class="tl-date">Frameworks</span><div class="tl-body">PyTorch, vLLM, SGLang, LangGraph, LangChain</div></li>
+                <li><span class="tl-date">Engineering</span><div class="tl-body">Frontend for Huizhi Cloud management, vehicle monitoring, and a third-party supervision platform. Backend for the rooftop photovoltaic assessment platform.</div></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>© Yi Qiu</div>
+        <div><a href="https://github.com/qiuytop" target="_blank" rel="noopener">GitHub</a></div>
     </footer>
 
+    <script src="static/js/scripts.js"></script>
 </body>
-
 </html>

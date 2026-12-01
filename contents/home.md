@@ -1,30 +1,6 @@
-<!-- 
+I received the M.S. degree in Electronic Information (Applied AI) from Southeast University in 2024 (GPA 89.8/100, rank 18/177). I received the B.M. degree in Archival Science from Hubei University in 2017.
 
-[![senli1073](https://img.shields.io/badge/senli1073-github-blue?logo=github)](https://github.com/senli1073)
-
-He is currently a Fellow in the Department of Earth and Planetary Sciences (EPS) at Harvard University.
-
-#### Contact
-
-Email: user[at]fas.harvard.edu
-
-#### Education
-M.E., Computer Science and Technology, China University of Mining and Technology, 2022—2025.\
-B.E., Data Science and Big Data Technology, China University of Mining and Technology, 2018—2022.
-
-#### Research Interests
-Machine Learning for Seismology; Foundation Model; Observational Seismology; Microseismic Monitoring -->
-
-[![qiuytop](https://img.shields.io/badge/qiuytop-github-blue?logo=github)](https://github.com/qiuytop)
-
-I am currently a Master's student in Electronic Information (Applied AI Track) at Southeast University.
-I am a Master's student in Electronic Information (Applied AI Track) at Southeast University. 
-
-My research interests lie in LLM Efficient Inference, LLM Serving Systems, Speculative Decoding, and Agent.
-
-#### Contact
 Email: yq.yiqiu@gmail.com
+GitHub: https://github.com/qiuytop
 
-#### Research Interests
-LLM Efficient Inference; LLM Serving Systems; Speculative Decoding; Agent
-
+Research interests: LLM efficient inference, LLM serving systems, speculative decoding, and agents.

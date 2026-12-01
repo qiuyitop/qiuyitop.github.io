@@ -1,4 +1,4 @@
-#### Efficient LLM Inference & Speculative Decoding
+#### Efficient LLM Inference and Speculative Decoding
 *Aug. 2026 - Present*
 - Reproduced EAGLE-3 using Llama-3.1-8B-Instruct on vLLM (v0.27.1), evaluating system throughput, latency, and
 token acceptance statistics across diverse workload settings.

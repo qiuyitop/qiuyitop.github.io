@@ -1,40 +1,25 @@
-title: Yi Qiu's Homepage
+title: Yi Qiu
 page-top-title: Yi Qiu
-top-section-bg-text: Computer Science
-backgrounds:
-  - static/assets/background/background_0.jpeg
-  - static/assets/background/background_1.jpeg
-background-interval-ms: 7000
-background-overlay: 0.52
-copyright-text: '&copy; Sen Li 2023-2026. All Rights Reserved.'
+copyright-text: '© Yi Qiu'
 github-link:
   text: Github
-  href: https://github.com/senli1073
-license-link:
-  text: License
-  href: https://github.com/senli1073/senli1073.github.io/blob/main/LICENSE
+  href: https://github.com/qiuytop
 sections:
-  - id: home
-    nav: HOME
-    title: Yi Qiu&ensp;|&ensp;邱意 # 这里改成你的名字
-    href: '#page-top'
+  - id: about
+    nav: Home
+    title: About
   - id: publications
     nav: Publications
     title: Publications
-    icon: bi-file-text-fill
-  - id: research-experience
-    nav: Research Experience
-    title: Research Experience
-    icon: bi-file-text-fill
+  - id: research
+    nav: Research
+    title: Research
+  - id: projects
+    nav: Projects
+    title: Selected Projects
   - id: education
     nav: Education
     title: Education
-    icon: bi-person-badge
-  - id: projects
-    nav: PROJECTS
-    title: PROJECTS
-    icon: bi-code-square
-  - id: awards
-    nav: Honors & Awards
-    title: Honors & Awards
-    icon: bi-award-fill
+  - id: honors
+    nav: Honors
+    title: Honors

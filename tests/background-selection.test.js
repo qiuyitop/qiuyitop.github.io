@@ -5,35 +5,30 @@ const vm = require('node:vm');
 
 const script = fs.readFileSync(path.resolve(__dirname, '../static/js/scripts.js'), 'utf8');
 
-function loadScriptWithRandom(randomValue) {
-  const context = {
+assert.equal(script.includes('initBackgroundSlideshow'), false, 'hero slideshow should not remain');
+
+const listeners = {};
+const context = {
     console,
-    Math: Object.create(Math),
-    window: {
-      addEventListener() {},
-      matchMedia() {
-        return { matches: false };
-      },
-      setInterval() {},
+    document: {
+        addEventListener(type, handler) {
+            listeners[type] = handler;
+        },
+        querySelectorAll() {
+            return [];
+        },
+        querySelector() {
+            return null;
+        },
+        getElementById() {
+            return null;
+        },
     },
-    document: {},
-    HTMLAnchorElement: function HTMLAnchorElement() {},
-  };
+};
 
-  context.Math.random = () => randomValue;
-  vm.createContext(context);
-  vm.runInContext(script, context);
-  return context;
-}
+vm.createContext(context);
+vm.runInContext(script, context);
+assert.equal(typeof listeners.DOMContentLoaded, 'function', 'page script should wait for DOMContentLoaded');
+listeners.DOMContentLoaded();
 
-let context = loadScriptWithRandom(0);
-assert.equal(context.chooseInitialBackgroundIndex(2), 0, 'random value 0 should select first background');
-
-context = loadScriptWithRandom(0.75);
-assert.equal(context.chooseInitialBackgroundIndex(2), 1, 'random value 0.75 should select second background');
-
-context = loadScriptWithRandom(0.99);
-assert.equal(context.chooseInitialBackgroundIndex(1), 0, 'single background should always select first background');
-assert.equal(context.chooseInitialBackgroundIndex(0), 0, 'empty background list should fall back to index 0');
-
-console.log('background selection checks passed');
+console.log('page script checks passed');
