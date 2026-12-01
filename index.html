@@ -36,7 +36,7 @@
             </div>
             <div class="hero-text">
                 <h1>Yi Qiu</h1>
-                <p class="hero-zh">邱意</p>
+                <!-- <p class="hero-zh">邱意</p> -->
                 <div class="hero-meta">
                     <b>M.S., Electronic Information</b><br>
                     Applied AI<br>
@@ -122,47 +122,69 @@
         <section id="research">
             <h2>Research Experience</h2>
             <ul class="timeline">
-                <li>
-                    <span class="tl-date">2022.07 – 2024.05</span>
-                    <div class="tl-body">
-                        <b>Computer Vision Algorithms for Rooftop Photovoltaic Assessment</b>
-                        <p>Proposed an attention-based multi-model fusion method, improving accuracy, precision, recall, and F1 by 1.12%, 2.71%, 0.77%, and 1.74%, and filtered 52% of invalid frames from 1.57 million satellite images of Jiangsu. An ACmix-SegFormer extractor raised mIoU by 6.49% and mean accuracy by 2.4%, mapping 305.81 km² of Nanjing rooftops, of which 292.03 km² was still available for photovoltaics. A data-correction assessment then estimated radiation, installed capacity, generation, and carbon-reduction potential for the province. First-author paper at CIEEC 2024, and the basis of my master's thesis.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="tl-date">2022.09 – 2022.12</span>
-                    <div class="tl-body">
-                        <b>Multi-Modal Fusion for Building Function and Roof Morphology</b>
-                        <p>Improved SegFormer roof extraction by 0.21% mean accuracy, 0.91% overall accuracy, and 2.83% mIoU. Fused modalities to recognize four building functions and four roof types, then used that pairing to choose a photovoltaic storage configuration. Delivered the project report and a working software platform.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="tl-date">2022.03 – 2022.06</span>
-                    <div class="tl-body">
-                        <b>Branch-and-Bound Search Tree Optimization for MILP</b>
-                        <p>Added a CBAM block to a 1D-CNN TreeGate model for candidate-variable selection, lifting accuracy from 74.36% to 80.82% on an unseen heterogeneous test set. Rebuilt the PyTorch batching path so GPU utilization rose from about 20% to over 80%, and reimplemented tree-parameterization baselines to compare generalization.</p>
-                    </div>
-                </li>
+              <li>
+                <span class="tl-date">2022.07 – 2024.05</span>
+                <div class="tl-body">
+                  <b>Computer Vision Algorithms for Rooftop Photovoltaic Assessment</b>
+                  <ul class="tl-bullets">
+                    <li>Proposed an attention-based multi-model fusion method, improving accuracy, precision, recall, and F1 by 1.12%, 2.71%, 0.77%, and 1.74%, filtering 52% of invalid frames from 1.57M satellite images of Jiangsu.</li>
+                    <li>Applied ACmix-SegFormer extractor to map 305.81 km² of Nanjing rooftops (292.03 km² available for PV), boosting mIoU by 6.49% and mean accuracy by 2.4%.</li>
+                    <li>Estimated radiation, installed capacity, generation, and carbon-reduction potential using data-correction assessment.</li>
+                    <li>Published first-author paper at CIEEC 2024; forms the foundation of M.S. thesis.</li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <span class="tl-date">2022.09 – 2022.12</span>
+                <div class="tl-body">
+                  <b>Multi-Modal Fusion for Building Function and Roof Morphology</b>
+                  <ul class="tl-bullets">
+                    <li>Improved SegFormer roof extraction by 0.21% mean accuracy, 0.91% overall accuracy, and 2.83% mIoU.</li>
+                    <li>Fused modalities to recognize 4 building functions and 4 roof types to determine optimal PV storage configurations.</li>
+                    <li>Delivered complete project report and operational software platform.</li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <span class="tl-date">2022.03 – 2022.06</span>
+                <div class="tl-body">
+                  <b>Branch-and-Bound Search Tree Optimization for MILP</b>
+                  <ul class="tl-bullets">
+                    <li>Added CBAM block to 1D-CNN TreeGate model for candidate-variable selection, improving accuracy from 74.36% to 80.82% on unseen heterogeneous test data.</li>
+                    <li>Rebuilt PyTorch batching pipeline, boosting GPU utilization from ~20% to >80%.</li>
+                    <li>Reimplemented tree-parameterization baselines for comprehensive generalization benchmarking.</li>
+                  </ul>
+                </div>
+              </li>
             </ul>
         </section>
 
         <section id="projects">
             <h2>Selected Projects</h2>
             <ul class="timeline">
-                <li>
-                    <span class="tl-date">2026.08 – Present</span>
-                    <div class="tl-body">
-                        <b>Efficient LLM Inference and Speculative Decoding</b>
-                        <p>Reproduced EAGLE-3 with Llama-3.1-8B-Instruct on vLLM 0.27.1, measuring throughput, latency, and token acceptance across workloads. Built vllm-eagle3-bench to log step-level acceptance from single-concurrency k=3 runs and replay other k schedules offline. Currently looking at first-draft-token acceptance and how early-position acceptance limits tree verification depth.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="tl-date">2026.03 – 2026.08</span>
-                    <div class="tl-body">
-                        <b>Knowledge-Grounded Dual-Mode Agent and GraphRAG</b>
-                        <p>Built a stateful agent in LangGraph with reactive and deliberative chain-of-thought modes, closed over retrieval and tool calls. Recall combines BM25 and dense search, with Docling layout parsing, parent-child chunks, and GraphRAG at local and global granularity. Tools run through a FastMCP server, with schema injection and context checks against hallucination. Knowledge-base versions are MD5-hashed, and a regression suite tracks recall and end-to-end latency.</p>
-                    </div>
-                </li>
+              <li>
+                <span class="tl-date">2026.08 – Present</span>
+                <div class="tl-body">
+                  <b>Efficient LLM Inference and Speculative Decoding</b>
+                  <ul class="tl-bullets">
+                    <li>Reproduced EAGLE-3 with Llama-3.1-8B-Instruct on vLLM 0.27.1, benchmarking throughput, latency, and token acceptance.</li>
+                    <li>Built <code>vllm-eagle3-bench</code> to capture step-level acceptance (k=3) and replay alternative k schedules offline.</li>
+                    <li>Investigated first-draft-token acceptance dynamics and how early-position acceptance constrains tree verification depth.</li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <span class="tl-date">2026.03 – 2026.08</span>
+                <div class="tl-body">
+                  <b>Knowledge-Grounded Dual-Mode Agent and GraphRAG</b>
+                  <ul class="tl-bullets">
+                    <li>Built stateful LangGraph agent featuring reactive and deliberative chain-of-thought modes over retrieval and tool loops.</li>
+                    <li>Combined BM25 + dense search with Docling layout parsing, parent-child chunking, and dual-granularity GraphRAG.</li>
+                    <li>Integrated tools via FastMCP server with schema injection and context validation to mitigate hallucinations.</li>
+                    <li>Implemented MD5 knowledge-base versioning and regression suite for recall and latency evaluation.</li>
+                  </ul>
+                </div>
+              </li>
             </ul>
         </section>
 
