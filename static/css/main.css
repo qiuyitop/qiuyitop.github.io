@@ -378,17 +378,7 @@ p {
     font-size: 15px;
     line-height: 1.5;
 }
-.avatar {
-    width: 160px;               /* 1. 设置固定宽度 */
-    height: 160px;              /* 2. 设置与宽度相等的固定高度 */
-    border-radius: 50%;         /* 3. 核心：将正方形裁剪为完美圆形 */
-    object-fit: cover;          /* 4. 核心：防止非正方形原图拉伸变形 */
-    
-    /* 5. 提升质感的可选样式 */
-    border: 3px solid #ffffff;  /* 白色精致边框 */
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1); /* 软阴影效果 */
-    transition: transform 0.3s ease;           /* 平滑过渡效果 */
-}
+
 
 @media (max-width: 760px) {
     .nav-toggle {
