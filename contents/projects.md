@@ -1,0 +1,9 @@
+#### Efficient LLM Inference & Speculative Decoding
+*Aug. 2026 - Present*
+- Reproduced EAGLE-3 using Llama-3.1-8B-Instruct on vLLM (v0.27.1), evaluating system throughput, latency, and token acceptance statistics.
+- Developed an offline replay framework (`vllm-eagle3-bench`) to log step-by-step acceptance metrics...
+
+#### Knowledge-Grounded Dual-Mode Agent & GraphRAG Platform
+*Mar. 2026 - Aug. 2026*
+- Engineered an integrated stateful agent platform combining LangGraph dual-mode cognitive reasoning...
+- Built a dual-channel recall pipeline (BM25 sparse + dense vector) featuring Docling layout parsing...

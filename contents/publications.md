@@ -1,8 +1,6 @@
 <!-- #### Submitted
 
 - <strong>S. Li</strong>*, X. Yang, S. M. Mousavi, A. Cao, K. Fan, Y. Liu, C. Wang, and Q. Niu. Learning Earthquake Wave Arrival Time Picking from Labels with Inaccuracies. <strong>Under Review</strong> [[Code]](https://github.com/senli1073/LaNCor) -->
-
-#### Published
 - **Y. Qiu**, J. Shao, Y. Zhang and T. Qian, "Evaluation of Photovoltaic Utilization Potential on Building Rooftops based on Image Recognition," *2024 IEEE 7th International Electrical and Energy Conference (CIEEC)*, 2024.
 
 - H. Ding, **Y. Qiu**, Y. Yang, J. Ma, J. Wang and L. Hua, "A Review of the Construction and Application of Knowledge Graphs in Smart Grid," *2021 IEEE Sustainable Power and Energy Conference (iSPEC)*, 2021.
