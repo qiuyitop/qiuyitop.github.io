@@ -550,3 +550,33 @@ h2::after { content: ''; display: block; width: 54px; height: 2px; margin-top: 1
 .site-footer small { flex-basis:100%; }
 @media(max-width:680px) { .focus-grid { grid-template-columns:1fr; } .focus-card { min-height:165px; } .focus-heading { align-items:flex-start; flex-direction:column; gap:0; } .hero-actions a { padding:9px 12px; font-size:13px; } }
 @media(prefers-color-scheme:dark) { .focus-icon { background:rgba(255,255,255,.04); } }
+
+/* Let the portrait sit naturally in the warm hero panel. */
+.hero-photo { flex-basis: 190px; }
+.hero-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 38%;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 10px 26px rgba(56, 50, 30, .12);
+}
+@media (max-width: 680px) {
+    .hero-photo { flex-basis: 112px; }
+    .hero-photo img { border-radius: 14px; }
+}
+@media (max-width: 420px) {
+    .hero-photo { flex-basis: 92px; }
+}
+
+/* Group distinctions under one navigation destination and improve long-form scanability. */
+.subsection-title { margin: 1.1rem 0 .45rem; color: var(--link); font-size: 18px; font-family: inherit; letter-spacing: 0; }
+.subsection-title::after { display:none; }
+.awards-subsection { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); }
+#research .tl-bullets,
+#projects .tl-bullets { text-align: justify; text-justify: inter-word; }
+@media (max-width: 680px) {
+  #research .tl-bullets,
+  #projects .tl-bullets { text-align: left; }
+}

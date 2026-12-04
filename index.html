@@ -20,11 +20,11 @@
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
             <div class="nav-links" id="nav-links">
                 <a href="#about">About</a>
+                <a href="#research">Research</a>
                 <a href="#projects">Projects</a>
                 <a href="#publications">Publications</a>
-                <a href="#research">Research</a>
-                <a href="#education">CV &amp; Education</a>
-                <a href="#contact">Contact</a>
+                <a href="#education">Education</a>
+                <a href="#honors-awards">Honors &amp; Awards</a>
             </div>
         </div>
     </nav>
@@ -51,6 +51,7 @@
                 <div class="hero-actions">
                     <a class="action-primary" href="mailto:yq.yiqiu@gmail.com"><i class="bi bi-envelope"></i> Get in touch</a>
                     <a class="action-secondary" href="https://github.com/qiuyitop" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+                    <a class="action-secondary" href="static/assets/CV_Yi_Qiu.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-person"></i> View CV</a>
                     <a class="action-secondary" href="#publications">Selected work <i class="bi bi-arrow-down-right"></i></a>
                 </div>
             </div>
@@ -67,11 +68,11 @@
         <section id="about">
             <h2>About</h2>
             <p>I received the M.S. degree in Electronic Information (Applied AI) from <a href="https://www.seu.edu.cn/" target="_blank" rel="noopener">Southeast University</a> in 2024. </p>
-            <p class="interests-lead"><b>Research interests:</b> efficient LLM inference, serving systems, speculative decoding, and agents.</p>
+            <p class="interests-lead"><b>Research interests:</b> adaptive and efficient LLM inference, connecting token-level decoding and sequence-level reasoning with real serving dynamics to improve quality and responsiveness under latency constraints.</p>
             <ul class="interests">
-                <li><b>Serving.</b> How should a serving stack spend draft tokens? I reproduced EAGLE-3 with Llama-3.1-8B-Instruct on vLLM, and built an offline replay bench so acceptance-length policies can be compared without rerunning the engine.</li>
-                <li><b>Agents.</b> How do retrieval and tools stay in the loop with reasoning? I built a stateful agent that switches between reactive and deliberative traces, recalls context with hybrid search and GraphRAG, and calls tools through MCP.</li>
-                <li><b>Applied perception.</b> Earlier, I estimated rooftop photovoltaic potential from satellite imagery, and studied attention-based variable selection for mixed-integer branch-and-bound.</li>
+                <li><b>Workload-aware decoding.</b> I study how speculative decoding behaves under realistic serving loads. In EAGLE-3 experiments, P99 time to first token rose nearly sixfold under concurrency while median latency stayed stable; reducing static draft-tree depth did not resolve the tail-latency increase.</li>
+                <li><b>Adaptive reasoning.</b> I built a dual-mode agent with hybrid retrieval that routes between fast reactive responses and deeper deliberation. I am interested in jointly allocating reasoning depth and retrieval effort according to query difficulty and explicit latency budgets.</li>
+                <li><b>Earlier work.</b> My work on mixed-integer optimization and large-scale satellite imagery shaped my interest in learning-driven decisions and the gap between algorithmic efficiency and real execution cost.</li>
             </ul>
             <p>I am happy to talk about this work. Email me if you want to collaborate or have a question.</p>
         </section>
@@ -87,47 +88,7 @@
             </ul>
         </section>
 
-        <section id="publications">
-            <h2>Publications</h2>
-            <ul class="pub-list">
-                <li>
-                    <div class="pub-title">Evaluation of Photovoltaic Utilization Potential on Building Rooftops based on Image Recognition</div>
-                    <div class="pub-authors"><b>Yi Qiu</b>, J. Shao, Y. Zhang, T. Qian</div>
-                    <div class="pub-meta"><span class="venue">CIEEC 2024</span></div>
-                    <div class="pub-links">
-                        <a href="https://doi.org/10.1109/CIEEC60922.2024.10583031" target="_blank" rel="noopener">PDF</a>
-                        <button type="button" aria-expanded="false" aria-controls="cieec-bib">Bib</button>
-                    </div>
-                    <pre id="cieec-bib" class="blockcontent" hidden>@inproceedings{qiu2024rooftop,
-  title={Evaluation of Photovoltaic Utilization Potential on Building Rooftops based on Image Recognition},
-  author={Qiu, Yi and Shao, J. and Zhang, Y. and Qian, T.},
-  booktitle={2024 IEEE 7th International Electrical and Energy Conference (CIEEC)},
-  address={Harbin, China},
-  pages={3864--3869},
-  year={2024},
-  doi={10.1109/CIEEC60922.2024.10583031}
-}</pre>
-                </li>
-                <li>
-                    <div class="pub-title">A Review of the Construction and Application of Knowledge Graphs in Smart Grid</div>
-                    <div class="pub-authors">H. Ding, <b>Yi Qiu</b>, Y. Yang, J. Ma, J. Wang, L. Hua</div>
-                    <div class="pub-meta"><span class="venue">iSPEC 2021</span></div>
-                    <div class="pub-links">
-                        <a href="https://doi.org/10.1109/iSPEC53008.2021.9736038" target="_blank" rel="noopener">PDF</a>
-                        <button type="button" aria-expanded="false" aria-controls="ispec-bib">Bib</button>
-                    </div>
-                    <pre id="ispec-bib" class="blockcontent" hidden>@inproceedings{ding2021knowledge,
-  title={A Review of the Construction and Application of Knowledge Graphs in Smart Grid},
-  author={Ding, H. and Qiu, Yi and Yang, Y. and Ma, J. and Wang, J. and Hua, L.},
-  booktitle={2021 IEEE Sustainable Power and Energy Conference (iSPEC)},
-  address={Nanjing, China},
-  pages={3770--3775},
-  year={2021},
-  doi={10.1109/iSPEC53008.2021.9736038}
-}</pre>
-                </li>
-            </ul>
-        </section>
+
 
         <!-- Research Experience -->
         <section id="research">
@@ -182,8 +143,8 @@
                 <b>Efficient LLM Inference & Speculative Decoding Evaluation</b>
                 <ul class="tl-bullets">
                     <li>Reproduced EAGLE-3 using Llama-3.1-8B-Instruct on vLLM (v0.27.1), evaluating system throughput, latency, and token acceptance statistics across diverse workload settings.</li>
-                    <li>Developed an offline replay framework (<code>vllm-eagle3-bench</code>) to log step-by-step acceptance metrics from single-concurrency k=3 runs and replay multiple <i>k</i>-scheduling policies offline, enabling direct controller comparisons without re-running LLM serving engines.</li>
-                    <li>Conducting preliminary experiments on first-draft-token acceptance, analyzing early-position acceptance rates and their direct impact on achievable tree verification depth.</li>
+                    <li>Developed an offline replay framework (<code>vllm-eagle3-bench</code>) to compare scheduling policies without rerunning the serving engine. Experiments showed that reducing wasted draft tokens did not yield proportional end-to-end latency gains, due to memory-bandwidth limits and batching overhead.</li>
+                    <li>These results motivate policies that account for sequence length, concurrency, and discrete execution gating alongside token-level uncertainty.</li>
                 </ul>
                 </div>
             </li>
@@ -192,13 +153,55 @@
                 <div class="tl-body">
                 <b>Knowledge-Grounded Dual-Mode Agent & GraphRAG Platform</b>
                 <ul class="tl-bullets">
-                    <li>Engineered an integrated stateful agent platform combining LangGraph dual-mode cognitive reasoning (Reactive vs. Deliberative CoT) with a hybrid retrieval engine, forming a closed loop from retrieval to tool execution.</li>
+                    <li>Engineered a stateful LangGraph agent that routes between fast reactive generation and deliberative reasoning, integrating hybrid retrieval and tool execution in one workflow.</li>
                     <li>Built a dual-channel recall pipeline (BM25 sparse + dense vector) featuring Docling layout parsing and parent-child chunking, integrating GraphRAG for multi-granularity (Local/Global) context QA.</li>
                     <li>Integrated FastMCP server protocols for standardized tool execution (SQL querying, web search, APIs); applied dynamic schema injection and context boundary verification to eliminate hallucination.</li>
-                    <li>Implemented MD5-hashed knowledge base versioning and constructed automated regression testing pipelines to benchmark retrieval recall and end-to-end system latency.</li>
+                    <li>Built regression evaluations for retrieval recall and end-to-end latency. This work exposed the need to balance reasoning depth and external retrieval against query difficulty and latency budgets.</li>
                 </ul>
                 </div>
             </li>
+            </ul>
+        </section>
+
+        <section id="publications">
+            <h2>Publications</h2>
+            <ul class="pub-list">
+                <li>
+                    <div class="pub-title">Evaluation of Photovoltaic Utilization Potential on Building Rooftops based on Image Recognition</div>
+                    <div class="pub-authors"><b>Yi Qiu</b>, J. Shao, Y. Zhang, T. Qian</div>
+                    <div class="pub-meta"><span class="venue">CIEEC 2024</span></div>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1109/CIEEC60922.2024.10583031" target="_blank" rel="noopener">PDF</a>
+                        <button type="button" aria-expanded="false" aria-controls="cieec-bib">Bib</button>
+                    </div>
+                    <pre id="cieec-bib" class="blockcontent" hidden>@inproceedings{qiu2024rooftop,
+  title={Evaluation of Photovoltaic Utilization Potential on Building Rooftops based on Image Recognition},
+  author={Qiu, Yi and Shao, J. and Zhang, Y. and Qian, T.},
+  booktitle={2024 IEEE 7th International Electrical and Energy Conference (CIEEC)},
+  address={Harbin, China},
+  pages={3864--3869},
+  year={2024},
+  doi={10.1109/CIEEC60922.2024.10583031}
+}</pre>
+                </li>
+                <li>
+                    <div class="pub-title">A Review of the Construction and Application of Knowledge Graphs in Smart Grid</div>
+                    <div class="pub-authors">H. Ding, <b>Yi Qiu</b>, Y. Yang, J. Ma, J. Wang, L. Hua</div>
+                    <div class="pub-meta"><span class="venue">iSPEC 2021</span></div>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1109/iSPEC53008.2021.9736038" target="_blank" rel="noopener">PDF</a>
+                        <button type="button" aria-expanded="false" aria-controls="ispec-bib">Bib</button>
+                    </div>
+                    <pre id="ispec-bib" class="blockcontent" hidden>@inproceedings{ding2021knowledge,
+  title={A Review of the Construction and Application of Knowledge Graphs in Smart Grid},
+  author={Ding, H. and Qiu, Yi and Yang, Y. and Ma, J. and Wang, J. and Hua, L.},
+  booktitle={2021 IEEE Sustainable Power and Energy Conference (iSPEC)},
+  address={Nanjing, China},
+  pages={3770--3775},
+  year={2021},
+  doi={10.1109/iSPEC53008.2021.9736038}
+}</pre>
+                </li>
             </ul>
         </section>
 
@@ -210,7 +213,7 @@
                     <div class="tl-body">
                         <b>Southeast University</b>, Nanjing
                         <div class="tl-sub">M.S. in Electronic Information (Applied AI)</div>
-                        <div class="tl-sub">First-Class Scholarship (top 10%). Outstanding Graduate Award (top 10%). Academic Innovation Award (top 5%). Merit Graduate Student Award (top 10%)</div>
+                        <div class="tl-sub">First-Class Scholarship (top 10%). Outstanding Graduate Award (top 10%). Academic Innovation Award (top 5%). San Hao Graduate Student Award (top 10%)</div>
                     </div>
                 </li>
                 <li>
@@ -224,15 +227,25 @@
             </ul>
         </section>
 
-        <section id="honors">
-            <h2>Honors</h2>
+        <section id="honors-awards">
+            <h2>Honors &amp; Awards</h2>
+            <h3 class="subsection-title">Honors</h3>
             <ul class="timeline timeline-compact">
-                <li><span class="tl-date">2023</span><div class="tl-body">National Gold Award, China International College Students' Innovation Competition</div></li>
-                <li><span class="tl-date">2023</span><div class="tl-body">Provincial Champion, China International "Internet+" College Students' Innovation and Entrepreneurship Competition</div></li>
-                <li><span class="tl-date">2023</span><div class="tl-body">Gold Award, "Anniversary Cup" Southeast University Innovation and Entrepreneurship Competition</div></li>
-                <li><span class="tl-date">2021</span><div class="tl-body">National Second Prize, "Huawei Cup" China Graduate Mathematical Modeling Contest</div></li>
-                <li><span class="tl-date">2024</span><div class="tl-body">Outstanding Graduate Award (top 10%), Academic Innovation Award (top 5%), Merit Graduate Student Award (top 10%)</div></li>
+                <li><span class="tl-date">2024</span><div class="tl-body"><b>Outstanding Graduate Award</b></div></li>
+                <li><span class="tl-date">2023</span><div class="tl-body"><b>Academic Innovation Award</b></div></li>
+                <li><span class="tl-date">2022</span><div class="tl-body"><b>San Hao Graduate Student Award</b></div></li>
+                <li><span class="tl-date">2022</span><div class="tl-body"><b>First-Class Scholarship</b></div></li>
             </ul>
+
+        <div class="awards-subsection" id="awards">
+            <h3 class="subsection-title">Competition Awards</h3>
+            <ul class="timeline timeline-compact">
+                <li><span class="tl-date">2023</span><div class="tl-body"><b>National Gold Award</b>, China International College Students' Innovation Competition</div></li>
+                <li><span class="tl-date">2023</span><div class="tl-body"><b>Provincial Champion</b>, China International "Internet+" College Students' Innovation and Entrepreneurship Competition</div></li>
+                <li><span class="tl-date">2023</span><div class="tl-body"><b>Gold Award</b>, "Anniversary Cup" Southeast University College Students' Innovation and Entrepreneurship Competition</div></li>
+                <li><span class="tl-date">2021</span><div class="tl-body"><b>National Second Prize</b>, "Huawei Cup" China Graduate Mathematical Modeling Contest</div></li>
+            </ul>
+            </div>
         </section>
 
     </main>
