@@ -580,3 +580,15 @@ h2::after { content: ''; display: block; width: 54px; height: 2px; margin-top: 1
   #research .tl-bullets,
   #projects .tl-bullets { text-align: left; }
 }
+
+/* Keep the research-interest list legible on narrow screens and across color schemes. */
+#about .interests {
+    color: var(--text);
+    background: var(--card-bg);
+}
+#about .interests li {
+    color: var(--text);
+}
+#about .interests li b {
+    color: var(--text-strong);
+}
