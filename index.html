@@ -19,12 +19,12 @@
             <a class="nav-brand" href="#top">Yi Qiu</a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
             <div class="nav-links" id="nav-links">
-                <a href="#top">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
                 <a href="#publications">Publications</a>
                 <a href="#research">Research</a>
-                <a href="#projects">Projects</a>
-                <a href="#education">Education</a>
-                <a href="#honors">Honors</a>
+                <a href="#education">CV &amp; Education</a>
+                <a href="#contact">Contact</a>
             </div>
         </div>
     </nav>
@@ -38,9 +38,9 @@
                 <h1>Yi Qiu</h1>
                 <!-- <p class="hero-zh">邱意</p> -->
                 <div class="hero-meta">
-                    <b>M.S., Electronic Information</b><br>
-                    Applied AI<br>
-                    Southeast University, Nanjing<br>
+                    <p class="hero-kicker">Applied AI · LLM Systems · Agents</p>
+                    <b>M.S. in Electronic Information</b><br>
+                    Southeast University · Nanjing<br>
                     <table class="hero-email">
                         <tr>
                             <td><b>Email</b>:&nbsp;</td>
@@ -48,11 +48,21 @@
                         </tr>
                     </table>
                 </div>
-                <div class="hero-links">
-                    <a href="https://github.com/qiuyitop" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                <div class="hero-actions">
+                    <a class="action-primary" href="mailto:yq.yiqiu@gmail.com"><i class="bi bi-envelope"></i> Get in touch</a>
+                    <a class="action-secondary" href="https://github.com/qiuyitop" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+                    <a class="action-secondary" href="#publications">Selected work <i class="bi bi-arrow-down-right"></i></a>
                 </div>
             </div>
         </header>
+
+        <section class="focus-section" aria-labelledby="focus-title">
+            <div class="focus-heading"><span class="section-eyebrow">CURRENT FOCUS</span><h2 id="focus-title">Research at a glance</h2></div>
+            <div class="focus-grid">
+                <a class="focus-card" href="#projects"><span class="focus-icon"><i class="bi bi-cpu"></i></span><span class="focus-label">LLM Systems</span><strong>Efficient inference &amp; speculative decoding</strong><span class="focus-more">Explore project <i class="bi bi-arrow-up-right"></i></span></a>
+                <a class="focus-card" href="#projects"><span class="focus-icon"><i class="bi bi-diagram-3"></i></span><span class="focus-label">Agent Systems</span><strong>Hybrid reasoning, retrieval &amp; tools</strong><span class="focus-more">Explore project <i class="bi bi-arrow-up-right"></i></span></a>
+            </div>
+        </section>
 
         <section id="about">
             <h2>About</h2>
@@ -164,6 +174,7 @@
         <!-- Selected Projects -->
         <section id="projects">
             <h2>Selected Projects</h2>
+            <p class="section-intro">A closer look at recent work in inference systems and knowledge-grounded agents.</p>
             <ul class="timeline">
             <li>
                 <span class="tl-date">Aug. 2026 – Present</span>
@@ -226,9 +237,10 @@
 
     </main>
 
-    <footer class="site-footer">
-        <div>© Yi Qiu</div>
-        <div><a href="https://github.com/qiuytop" target="_blank" rel="noopener">GitHub</a></div>
+    <footer class="site-footer" id="contact">
+        <div><strong>Yi Qiu</strong><span>Interested in LLM systems, agents, or research collaboration?</span></div>
+        <div class="footer-links"><a href="mailto:yq.yiqiu@gmail.com"><i class="bi bi-envelope"></i> Email</a><a href="https://github.com/qiuytop" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a></div>
+        <small>© Yi Qiu</small>
     </footer>
 
     <script src="static/js/scripts.js"></script>
