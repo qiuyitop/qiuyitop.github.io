@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="大语言模型推理加速方法汇总：投机采样、草稿模型、动态树、缩放定律等论文解读与对比。">
-  <meta name="keywords" content="投机采样, Speculative Decoding, EAGLE, MEDUSA, 推理加速, 大语言模型, 论文汇总">
+  <meta name="description" content="A focused survey of speculative decoding, draft models, dynamic trees, and scheduling strategies.">
+  <meta name="keywords" content="Speculative Sampling, Speculative Decoding, EAGLE, MEDUSA, Inference Acceleration, Large Language Models, Paper Survey">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>大语言模型推理加速 · 方法汇总与论文解读</title>
+  <title>Speculative Decoding · Methods Survey & Paper Digest</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
@@ -616,30 +616,30 @@
 <div class="container">
 
   <!-- ====== Hero ====== -->
-  <section class="hero" aria-label="页面首页">
+  <section class="hero" aria-label="Page Hero">
     <div class="hero-top">
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">投机采样 · 草稿模型 · 动态树 · 推理加速方法汇总</p>
+          <p class="eyebrow">Speculative Sampling · Draft Models · Dynamic Trees · Inference Acceleration Survey</p>
           <h1 class="title">
-            <span class="title-line">大语言模型推理加速</span>
-            <span class="title-line sub">方法汇总与论文解读</span>
+            <span class="title-line">Speculative Decoding</span>
+            <span class="title-line sub">Methods Survey &amp; Paper Digest</span>
           </h1>
 
           <div class="authors">
-            <span>投机采样（Speculative Sampling）与草稿模型技术全景梳理</span>
+            <span>A Comprehensive Overview of Speculative Sampling and Draft Model Techniques</span>
             <span class="affiliations">
-              <span class="affiliation">拒绝采样 &amp; 分布校正</span>
+              <span class="affiliation">Rejection Sampling &amp; Distribution Correction</span>
               &nbsp;·&nbsp;
-              <span class="affiliation">动态草稿树</span>
+              <span class="affiliation">Dynamic Draft Trees</span>
               &nbsp;·&nbsp;
-              <span class="affiliation">训练时测试</span>
+              <span class="affiliation">Training-Time Test</span>
               &nbsp;·&nbsp;
-              <span class="affiliation">硬件感知调度</span>
+              <span class="affiliation">Hardware-Aware Scheduling</span>
             </span>
           </div>
 
-          <div class="buttons" aria-label="快速导航">
+          <div class="buttons" aria-label="Quick navigation">
             <a href="#principle" class="btn btn-primary">
               <span class="btn-copy">
                 <span class="btn-icon" aria-hidden="true">
@@ -648,7 +648,7 @@
                     <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                   </svg>
                 </span>
-                <span>核心原理</span>
+                <span>Core Principle</span>
               </span>
             </a>
             <a href="#methods" class="btn">
@@ -659,7 +659,7 @@
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
                   </svg>
                 </span>
-                <span>方法列表</span>
+                <span>Methods</span>
               </span>
             </a>
             <a href="#comparison" class="btn">
@@ -674,7 +674,7 @@
                     <line x1="3" y1="18" x2="3.01" y2="18"/>
                   </svg>
                 </span>
-                <span>对比总结</span>
+                <span>Comparison</span>
               </span>
             </a>
           </div>
@@ -687,29 +687,29 @@
       <div class="mermaid-wrapper" style="background:#fff; border:1px solid #eee;">
         <pre class="mermaid" style="text-align:center; background:transparent;">
 graph TD
-    ROOT["🚀 大语言模型推理加速"] --> SPEC["投机采样<br/>Speculative Sampling"]
-    ROOT --> DRAFT["草稿模型架构<br/>Draft Model Design"]
-    ROOT --> TREE["动态草稿树<br/>Dynamic Draft Tree"]
-    ROOT --> SCHED["调度与停止<br/>Scheduling & Stopping"]
+    ROOT["🚀 LLM Inference Acceleration"] --> SPEC["Speculative Sampling"]
+    ROOT --> DRAFT["Draft Model Architecture"]
+    ROOT --> TREE["Dynamic Draft Trees"]
+    ROOT --> SCHED["Scheduling &amp; Stopping"]
 
-    SPEC --> SD["Speculative Decoding<br/>拒绝采样 · 分布校正"]
-    SPEC --> FLY["FLy<br/>宽松推测解码 · 熵级门控"]
-    SPEC --> NGRAM["The N-Grammys<br/>N-gram 零成本草稿"]
+    SPEC --> SD["Speculative Decoding<br/>Rejection Sampling · Distribution Correction"]
+    SPEC --> FLY["FLy<br/>Relaxed Verification · Entropy-Gated"]
+    SPEC --> NGRAM["The N-Grammys<br/>Zero-Cost N-gram Drafts"]
 
-    DRAFT --> EAGLE["EAGLE / EAGLE-2 / EAGLE-3<br/>特征级 → 训练时测试 → 缩放定律"]
-    DRAFT --> MEDUSA["MEDUSA<br/>多解码头 · 候选树"]
-    DRAFT --> KANGAROO["Kangaroo<br/>浅层子网络 · 置信度停止"]
-    DRAFT --> MTP["MTP (Meta)<br/>多 token 预测头"]
-    DRAFT --> DIFFU["DiffuSpec<br/>扩散语言模型草稿"]
+    DRAFT --> EAGLE["EAGLE / EAGLE-2 / EAGLE-3<br/>Feature-Level → Training-Time Test → Scaling Law"]
+    DRAFT --> MEDUSA["MEDUSA<br/>Multi-Head · Candidate Tree"]
+    DRAFT --> KANGAROO["Kangaroo<br/>Shallow Sub-network · Confidence Stopping"]
+    DRAFT --> MTP["MTP (Meta)<br/>Multi-Token Prediction Heads"]
+    DRAFT --> DIFFU["DiffuSpec<br/>Diffusion LM as Drafter"]
 
-    TREE --> SEQ["SEQUOIA<br/>动态规划最优树"]
-    TREE --> EAGLE2["EAGLE-2<br/>上下文感知动态树"]
-    TREE --> DSPARK["DSpark<br/>半自回归 · 硬件感知"]
+    TREE --> SEQ["SEQUOIA<br/>DP-Optimal Tree"]
+    TREE --> EAGLE2["EAGLE-2<br/>Context-Aware Dynamic Tree"]
+    TREE --> DSPARK["DSpark<br/>Semi-Autoregressive · Hardware-Aware"]
 
-    SCHED --> PEARL["PEARL<br/>预验证 · 后验证"]
-    SCHED --> SWIFT["SWIFT<br/>层跳过 · 置信度感知"]
-    SCHED --> SPECDEC["SpecDec++<br/>MDP · 阈值停止策略"]
-    SCHED --> DSPARK2["DSpark<br/>累积存活概率调度"]
+    SCHED --> PEARL["PEARL<br/>Pre-Verify · Post-Verify"]
+    SCHED --> SWIFT["SWIFT<br/>Layer Skipping · Confidence-Aware"]
+    SCHED --> SPECDEC["SpecDec++<br/>MDP · Threshold Stopping"]
+    SCHED --> DSPARK2["DSpark<br/>Cumulative Survival Scheduling"]
 
     classDef root fill:#1a1f2e,stroke:#0f131d,color:#fff
     classDef spec fill:#8b6914,stroke:#5c3d0e,color:#fff
@@ -725,274 +725,274 @@ graph TD
         </pre>
       </div>
       <div class="caption">
-        <strong>方法全景图.</strong> 按“投机采样机制、草稿模型架构、动态草稿树、调度与停止策略”四个维度对主流推理加速方法进行分类梳理。
+        <strong>Taxonomy Overview.</strong> Mainstream inference acceleration methods organized into four dimensions: speculative sampling mechanisms, draft model architectures, dynamic draft trees, and scheduling/stopping strategies.
       </div>
     </div>
   </section>
 
   <!-- ====== Principle ====== -->
   <section id="principle">
-    <h2 class="subtitle">核心原理：投机采样如何决定接受一个草稿 token？</h2>
+    <h2 class="subtitle">Core Principle: How Does Speculative Sampling Decide to Accept a Draft Token?</h2>
     <p class="content-block">
-      投机采样（Speculative Sampling）是一种<strong>无损加速</strong>技术：小模型快速生成草稿，大模型并行验证。决定单个草稿 token 是否被接受的核心规则如下：
+      Speculative Sampling is a <strong>lossless acceleration</strong> technique: a small model quickly generates drafts, and a large model verifies them in parallel. The core rule for deciding whether a single draft token is accepted is as follows:
     </p>
 
     <div class="formula-box">
-      <p><strong>接受概率规则</strong></p>
+      <p><strong>Acceptance Probability Rule</strong></p>
       <span class="formula">
-        接受概率 = min(1, p<sub>j+i</sub>(t̂<sub>j+i</sub>) / p̂<sub>j+i</sub>(t̂<sub>j+i</sub>))
+        P<sub>accept</sub> = min(1, p<sub>j+i</sub>(t̂<sub>j+i</sub>) / p̂<sub>j+i</sub>(t̂<sub>j+i</sub>))
       </span>
       <ul style="margin: 12px 0 0 20px; font-size: 14px; line-height: 1.8; color: #3d4552;">
-        <li><code>t̂<sub>j+i</sub></code>：草稿模型生成的第 i 个候选 token</li>
-        <li><code>p̂<sub>j+i</sub>(t̂<sub>j+i</sub>)</code>：草稿模型给这个 token 的概率</li>
-        <li><code>p<sub>j+i</sub>(t̂<sub>j+i</sub>)</code>：目标模型给同一个 token 的概率</li>
-        <li>比值 <code>p / p̂</code>：目标模型认为该 token 的可能性，相对于草稿模型认为的可能性</li>
+        <li><code>t̂<sub>j+i</sub></code>: the i-th candidate token generated by the draft model</li>
+        <li><code>p̂<sub>j+i</sub>(t̂<sub>j+i</sub>)</code>: probability assigned by the draft model to this token</li>
+        <li><code>p<sub>j+i</sub>(t̂<sub>j+i</sub>)</code>: probability assigned by the target model to the same token</li>
+        <li>Ratio <code>p / p̂</code>: how likely the target model thinks this token is, relative to the draft model's belief</li>
       </ul>
     </div>
 
     <ul class="method-list">
       <li>
-        <strong>情况一：p ≥ p̂（目标模型更看好）</strong>
-        比值 ≥ 1，取 min 后接受概率为 1，直接接受。说明草稿模型“猜得保守”，目标模型完全认可。
+        <strong>Case 1: p ≥ p̂ (Target model is more favorable)</strong>
+        The ratio is ≥ 1, so after taking min, the acceptance probability is 1, and the token is accepted directly. This means the draft model "guessed conservatively," and the target model fully endorses it.
       </li>
       <li>
-        <strong>情况二：p &lt; p̂（草稿模型更激进）</strong>
-        草稿模型比目标模型更看好这个 token，说明“猜得太激进”。按比例打折，以 <code>p / p̂</code> 的概率接受它。
+        <strong>Case 2: p &lt; p̂ (Draft model is more aggressive)</strong>
+        The draft model is more confident about this token than the target model, indicating an "overly aggressive guess." It is discounted proportionally and accepted with probability <code>p / p̂</code>.
       </li>
       <li>
-        <strong>拒绝后的校正采样</strong>
-        如果拒绝，从调整后的分布 <code>norm(max(0, p − p̂))</code> 中重新采样，替换草稿 token，并丢弃剩余草稿。这样“提出且接受”的部分恰好等于 <code>min(p, p̂)</code>，拒绝部分从 <code>max(0, p − p̂)</code> 修正，两者相加<strong>严格还原目标分布 p</strong>，保证最终输出与目标模型完全一致。
+        <strong>Resampling after rejection</strong>
+        If rejected, resample from the adjusted distribution <code>norm(max(0, p − p̂))</code> to replace the draft token, and discard the remaining drafts. This way, the "proposed and accepted" part exactly equals <code>min(p, p̂)</code>, and the rejected part is corrected from <code>max(0, p − p̂)</code>. The two sum to <strong>strictly reconstruct the target distribution p</strong>, ensuring the final output is identical to the target model.
       </li>
     </ul>
   </section>
 
   <!-- ====== Methods ====== -->
   <section id="methods">
-    <h2 class="subtitle">方法详解</h2>
+    <h2 class="subtitle">Method Details</h2>
 
-    <h3 class="subsection-title">一、投机采样基础方法</h3>
+    <h3 class="subsection-title">1. Foundational Speculative Sampling Methods</h3>
     <div class="feature-grid two-col">
       <div class="feature-card">
         <span class="card-label">Speculative Decoding</span>
-        <h3>投机解码 · 拒绝采样</h3>
-        <p>提出推测采样（保证最终输出分布与目标模型完全一致）和推测解码（小模型草稿 + 大模型并行验证，按接受-拒绝规则校正）。拒绝后从调整分布 <code>p′ = norm(max(0, p − q))</code> 重采样，严格保持目标分布。</p>
+        <h3>Speculative Decoding · Rejection Sampling</h3>
+        <p>Proposes speculative sampling (guaranteeing the final output distribution is identical to the target model) and speculative decoding (small-model drafting + large-model parallel verification, with accept-reject correction). After rejection, resample from the adjusted distribution <code>p′ = norm(max(0, p − q))</code>, strictly preserving the target distribution.</p>
       </div>
       <div class="feature-card">
         <span class="card-label">The N-Grammys</span>
-        <h3>N-gram 零成本草稿</h3>
-        <p>无需训练、几乎零成本的草稿策略：利用模型权重和上下文中的 N-gram 生成候选草稿，再由基础模型并行验证。</p>
+        <h3>Zero-Cost N-gram Drafts</h3>
+        <p>A training-free, near-zero-cost drafting strategy: generate candidate drafts using N-grams from model weights and context, then verify them in parallel with the base model.</p>
         <ul>
-          <li><strong>模型 N-gram：</strong>从大模型权重/输出中提取查找表。二元语法相当于问模型“只看上一个词，猜下一个”；一元语法给出不依赖上下文的全局常见词排名。</li>
-          <li><strong>上下文 N-gram：</strong>在当前文本里查找“以前出现过同样片段吗，它后面跟了什么”，用后续词元作为候选。</li>
-          <li><strong>混合使用：</strong>两种策略共同给出 k 个候选草稿，由大模型一次并行验证。</li>
+          <li><strong>Model N-grams:</strong> Extract lookup tables from large model weights/outputs. Bigrams are like asking the model "given the previous word, guess the next"; unigrams give a context-free global frequency ranking.</li>
+          <li><strong>Context N-grams:</strong> Search the current text for "has this exact snippet appeared before, and what followed it?", using subsequent tokens as candidates.</li>
+          <li><strong>Hybrid use:</strong> Both strategies jointly propose k candidate drafts, verified in one parallel pass by the large model.</li>
         </ul>
       </div>
       <div class="feature-card">
         <span class="card-label">FLy</span>
-        <h3>宽松推测解码 · 熵级门控</h3>
-        <p>放宽验证，无需训练。在不匹配处，先用熵级门控判断“该不该放宽”：低熵直接拒绝；高熵说明存在多个合理替代，启动词元级延迟窗口，观察目标模型后续若干词元会不会“纠正”。后续不再分歧则接受，再次分歧则视为真错误并追溯拒绝。同时用 PLD 加速草稿器，避免接受长度变长后草稿阶段成为新瓶颈。</p>
+        <h3>Relaxed Speculative Decoding · Entropy-Gated</h3>
+        <p>Relaxed verification, training-free. At mismatches, an entropy gate first decides "should we relax?": low entropy → reject directly; high entropy → multiple plausible alternatives exist, so launch a token-level delay window and observe whether the target model "corrects" in subsequent tokens. If no further divergence → accept; if divergence recurs → treat as a true error and retroactively reject. PLD is also used to accelerate the drafter, avoiding the drafting stage becoming a new bottleneck as acceptance length grows.</p>
       </div>
     </div>
 
-    <h3 class="subsection-title">二、草稿模型架构</h3>
+    <h3 class="subsection-title">2. Draft Model Architectures</h3>
     <div class="feature-grid two-col">
       <div class="feature-card">
-        <span class="card-label">EAGLE 系列</span>
+        <span class="card-label">EAGLE Series</span>
         <h3>EAGLE → EAGLE-2 → EAGLE-3</h3>
         <ul>
-          <li><strong>EAGLE：</strong>草稿预测从 token 级转变为特征级，用提前一步的 token 消除采样不确定性。仅训练一个 &lt;1B 参数的轻量自回归头，Embedding 层和 LM Head 复用目标 LLM，训练用回归损失 + 分类损失，并加噪声增强鲁棒性。树结构草稿 + 树结构验证。</li>
-          <li><strong>EAGLE-2：</strong>观察草稿 token 接受率依赖上下文，草稿模型置信度能较好近似接受率。上下文感知的动态草稿树：扩展 top-k → 重排序 top-m（价值相同优先浅层）→ 置信度乘积替代接受率 → 树形 attention mask 验证。</li>
-          <li><strong>EAGLE-3：</strong>移除特征预测损失，token 预测代替特征预测，解除表达能力约束；训练时测试让草稿模型在训练中模拟自回归多步生成中的误差累积；高中低融合特征替代仅依赖顶层特征，获取更丰富语义信息。发现推理加速的缩放定律。</li>
+          <li><strong>EAGLE:</strong> Shifts draft prediction from token level to feature level, using a one-step-ahead token to eliminate sampling uncertainty. Trains only a lightweight autoregressive head (&lt;1B params); the embedding layer and LM head are reused from the target LLM. Trained with regression + classification losses, plus noise augmentation for robustness. Tree-structured drafts + tree-structured verification.</li>
+          <li><strong>EAGLE-2:</strong> Observes that draft token acceptance depends on context and that draft model confidence approximates acceptance rate well. Context-aware dynamic draft tree: expand top-k → re-rank top-m (prefer shallower nodes for equal value) → confidence product as value proxy → tree attention mask for verification.</li>
+          <li><strong>EAGLE-3:</strong> Removes the feature prediction loss, replacing feature prediction with token prediction to remove expressiveness constraints; training-time test lets the draft model simulate multi-step autoregressive error accumulation during training; fuses low/mid/high-level features instead of relying solely on top-layer features for richer semantics. Discovers a scaling law for inference acceleration.</li>
         </ul>
       </div>
       <div class="feature-card">
         <span class="card-label">MEDUSA</span>
-        <h3>多解码头 · 候选树</h3>
-        <p>在主干模型最后一层隐藏状态上挂多个解码头，一次预测后续多个 token，每个头取 top-sk 候选，组合成共享前缀的候选树，通过拒绝采样或典型接受选出最长可接受前缀。</p>
+        <h3>Multi-Head · Candidate Tree</h3>
+        <p>Attaches multiple decoding heads to the last hidden state of the backbone model, predicting multiple future tokens at once. Each head takes top-sk candidates, combined into a shared-prefix candidate tree. Selects the longest acceptable prefix via rejection sampling or typical acceptance.</p>
         <ul>
-          <li><strong>训练：</strong>冻结主干；联合训练</li>
-          <li><strong>建树：</strong>用校准集统计各头 top-i 预测准确率，按准确率贪心加节点建树，在固定节点预算下最大化期望接受长度</li>
-          <li><strong>注意：</strong>拒绝采样保证输出分布与目标模型严格一致；典型接受不追求分布严格一致，只要求 token 不太离谱</li>
+          <li><strong>Training:</strong> Freeze backbone; joint training</li>
+          <li><strong>Tree construction:</strong> Use a calibration set to measure top-i accuracy of each head, greedily add nodes by accuracy to maximize expected acceptance length under a fixed node budget</li>
+          <li><strong>Note:</strong> Rejection sampling guarantees output distribution strictly matches the target model; typical acceptance does not require strict distribution matching, only that tokens are not too far off</li>
         </ul>
       </div>
       <div class="feature-card">
         <span class="card-label">Kangaroo</span>
-        <h3>浅层子网络 + 置信度停止</h3>
-        <p>目标模型浅层子网络（特征提取）+ 适配器（1 个多头注意力 + 2 个归一化层）+ 目标模型 LM Head（出 token）。置信度阈值动态停止控制成本：查看每个 token 的 top-1 置信度，低于阈值停止。动态树每层节点按置信度动态选、低分分支动态剪、树的深度按阈值动态停。</p>
-        <p><strong>痛点：</strong>草稿模型成本高、只看接受率不够。<strong>缺点：</strong>翻译类任务偏弱、树解码超参增多、加速上限不如激进型方法。</p>
+        <h3>Shallow Sub-network + Confidence Stopping</h3>
+        <p>Target model shallow sub-network (feature extraction) + adapter (1 multi-head attention + 2 normalization layers) + target model LM Head (token output). Confidence threshold dynamic stopping controls cost: check the top-1 confidence of each token, stop when below threshold. Dynamic tree: each layer's nodes are dynamically selected by confidence, low-scoring branches dynamically pruned, tree depth dynamically stopped by threshold.</p>
+        <p><strong>Pain point:</strong> High draft model cost, acceptance rate alone is insufficient. <strong>Limitations:</strong> Weaker on translation tasks, more tree decoding hyperparameters, lower acceleration ceiling than aggressive methods.</p>
       </div>
       <div class="feature-card">
         <span class="card-label">MTP (Meta)</span>
-        <h3>多 Token 预测</h3>
+        <h3>Multi-Token Prediction</h3>
         <ul>
-          <li><strong>训练：</strong>共享主干 + n 个独立输出头，在每个位置并行预测未来 n 个 token，逼主干学习跨位置信息传递和长程规划，收益在代码、字节级任务上最显著，并随模型规模增大而增强。</li>
-          <li><strong>推理：</strong>默认只用下一词预测头做普通自回归逐 token 生成，不增加推理成本。可选保留额外头当内部草稿，一次猜多个未来 token，再由下一词头验证。</li>
+          <li><strong>Training:</strong> Shared backbone + n independent output heads, predicting the next n tokens in parallel at each position. Forces the backbone to learn cross-position information transfer and long-range planning. Gains are most significant on code and byte-level tasks, and strengthen with model scale.</li>
+          <li><strong>Inference:</strong> By default, only the next-token prediction head is used for standard autoregressive token-by-token generation, adding no inference cost. Optional: retain additional heads as internal drafts, guessing multiple future tokens at once, verified by the next-token head.</li>
         </ul>
       </div>
       <div class="feature-card">
         <span class="card-label">DiffuSpec</span>
-        <h3>扩散语言模型草稿</h3>
-        <p>扩散语言模型作为草稿模型，通过因果一致性路径搜索（CPS）解决双向条件导致的因果错位（局部概率最高的 token 拼起来，不一定是最优的因果路径），通过自适应草稿长度（ADL）平衡速度与质量。</p>
+        <h3>Diffusion LM as Drafter</h3>
+        <p>Uses a diffusion language model as the draft model. Causal consistency path search (CPS) resolves causal misalignment caused by bidirectional conditioning (locally highest-probability tokens concatenated together may not form the optimal causal path). Adaptive draft length (ADL) balances speed and quality.</p>
       </div>
     </div>
 
-    <h3 class="subsection-title">三、动态草稿树</h3>
+    <h3 class="subsection-title">3. Dynamic Draft Trees</h3>
     <div class="feature-grid two-col">
       <div class="feature-card">
         <span class="card-label">SEQUOIA</span>
-        <h3>动态规划最优树</h3>
-        <p>给定节点预算，把排树问题变成一个优化问题，让接收的 token 数最大，使用动态规划求解，离线得到最优树结构。无放回采样验证避免低温下反复猜同一个错字，各温度下更稳。硬件感知优化器根据硬件实测数据选择树的尺寸和深度，最大化实际提速。</p>
-        <p><strong>缺点：</strong>位置接受假设较强；依赖预测量且树离线固定；系统较复杂；强依赖草稿模型质量。</p>
+        <h3>DP-Optimal Tree</h3>
+        <p>Given a node budget, formulates tree arrangement as an optimization problem to maximize the number of accepted tokens, solved offline via dynamic programming for the optimal tree structure. Sampling without replacement avoids repeatedly guessing the same wrong token at low temperatures, improving stability across temperatures. A hardware-aware optimizer selects tree size and depth based on measured hardware data to maximize actual speedup.</p>
+        <p><strong>Limitations:</strong> Strong positional acceptance assumptions; depends on predictions and uses an offline-fixed tree; relatively complex system; heavily depends on draft model quality.</p>
       </div>
       <div class="feature-card">
         <span class="card-label">DSpark</span>
-        <h3>半自回归 · 硬件感知调度</h3>
-        <p><strong>流程：</strong></p>
+        <h3>Semi-Autoregressive · Hardware-Aware Scheduling</h3>
+        <p><strong>Pipeline:</strong></p>
         <ul>
-          <li><strong>并行骨干：</strong>输入 D（目标模型生成）+ γ−1 个 mask token，一次前向出 γ 个位置的基础 logits</li>
-          <li><strong>顺序头：</strong>用已采前缀算下一个位置的偏置，从左到右依次采样出 γ 个草稿 token</li>
-          <li><strong>置信度头：</strong>给每个位置输出条件存活概率</li>
-          <li><strong>硬件感知调度器：</strong>结合累积存活概率和系统负载，动态决定验证长度 K，砍掉低价值后缀，目标模型只验证保留的前缀</li>
+          <li><strong>Parallel backbone:</strong> Input D (generated by target model) + γ−1 mask tokens, one forward pass outputs base logits for γ positions</li>
+          <li><strong>Sequential head:</strong> Uses the sampled prefix to compute the bias for the next position, sampling γ draft tokens left to right</li>
+          <li><strong>Confidence head:</strong> Outputs conditional survival probability for each position</li>
+          <li><strong>Hardware-aware scheduler:</strong> Combines cumulative survival probabilities and system load to dynamically decide verification length K, pruning low-value suffixes so the target model only verifies the retained prefix</li>
         </ul>
-        <p>半自回归结构 = 并行骨干 + 顺序头。两种顺序头：马尔可夫头（只看前 1 个 token）、RNN 头（看整个前缀）。</p>
+        <p>Semi-autoregressive structure = parallel backbone + sequential head. Two sequential head variants: Markov head (only sees previous 1 token), RNN head (sees the entire prefix).</p>
       </div>
     </div>
 
-    <h3 class="subsection-title">四、调度与停止策略</h3>
+    <h3 class="subsection-title">4. Scheduling and Stopping Strategies</h3>
     <div class="feature-grid two-col">
       <div class="feature-card">
         <span class="card-label">PEARL</span>
-        <h3>预验证 · 后验证</h3>
+        <h3>Pre-Verify · Post-Verify</h3>
         <ul>
-          <li><strong>pre-verify（难，缩短草稿）：</strong>草稿阶段，目标模型验证第一个草稿 token</li>
-          <li><strong>post-verify（易，拉长草稿）：</strong>验证阶段，草稿模型继续生成 token</li>
-          <li>并行、草稿长度可长可短</li>
+          <li><strong>pre-verify (hard, shorten draft):</strong> In the drafting stage, the target model verifies the first draft token</li>
+          <li><strong>post-verify (easy, lengthen draft):</strong> In the verification stage, the draft model continues generating tokens</li>
+          <li>Parallel, draft length can be longer or shorter</li>
         </ul>
-        <p><strong>问题：</strong>串行导致的相互等待、固定草稿长度不适配难度变化。<strong>总结：</strong>本质是调度问题（何时并行、草稿多长），而不是模型能力问题。</p>
+        <p><strong>Problem:</strong> Serial waiting and fixed draft length that does not adapt to difficulty changes. <strong>Summary:</strong> Fundamentally a scheduling problem (when to parallelize, how long the draft should be), not a model capability problem.</p>
       </div>
       <div class="feature-card">
         <span class="card-label">SWIFT</span>
-        <h3>层跳过 · 置信度感知</h3>
+        <h3>Layer Skipping · Confidence-Aware</h3>
         <ul>
-          <li><strong>层跳过：</strong>推理时先均匀跳层保证约 1.2 倍加速，然后逐步优化跳层集合。草稿模型去复现“目标模型产出并验证过的上下文”，用不同跳层集合各考一次，算匹配度，匹配度最高的跳层集合就是当前最优，用于后续起草。</li>
-          <li><strong>置信度感知：</strong>没把握就早停，并且多几个候选验证。</li>
-          <li><strong>任务流：</strong>五种任务拼接成一条流，模拟真实场景下任务的不断切换。</li>
+          <li><strong>Layer skipping:</strong> At inference, first uniformly skip layers for ~1.2× acceleration, then progressively optimize the skip set. The draft model reproduces "contexts produced and verified by the target model"; test each skip set once, compute matching score; the highest-matching skip set is the current optimum for subsequent drafting.</li>
+          <li><strong>Confidence-aware:</strong> Stop early when unsure, and verify a few more candidates.</li>
+          <li><strong>Task stream:</strong> Concatenate five tasks into a single stream, simulating continuous task switching in real scenarios.</li>
         </ul>
-        <p><strong>总结：</strong>无需训练、即插即用。</p>
+        <p><strong>Summary:</strong> Training-free, plug-and-play.</p>
       </div>
       <div class="feature-card">
         <span class="card-label">SpecDec++</span>
-        <h3>MDP · 阈值停止策略</h3>
-        <p>把“何时停止推测”建模为 MDP，证明最优策略是阈值策略：存在被拒的概率超过阈值就停。训练一个轻量预测头在线估计单个 token 的接受概率，再用链式法则累积成“存在被拒”的概率，与阈值比较来决定是否停止。用加权 BCE 和 Token 混合解决预测头的训练难题。</p>
-        <p><strong>总结：</strong>加速幅度有限，贡献偏方法论（停止准则、独立于硬件、可无缝叠加）。</p>
+        <h3>MDP · Threshold Stopping Policy</h3>
+        <p>Formulates "when to stop speculation" as an MDP and proves the optimal policy is a threshold policy: stop when the probability of rejection exceeds a threshold. Trains a lightweight prediction head to estimate per-token acceptance probability online, then uses the chain rule to accumulate the "probability of rejection" and compare with the threshold to decide when to stop. Uses weighted BCE and token mixing to address prediction head training challenges.</p>
+        <p><strong>Summary:</strong> Limited acceleration gains; contribution is primarily methodological (stopping criterion, hardware-independent, seamlessly composable).</p>
       </div>
     </div>
   </section>
 
   <!-- ====== Comparison ====== -->
   <section id="comparison">
-    <h2 class="subtitle">方法对比总结</h2>
+    <h2 class="subtitle">Method Comparison Summary</h2>
 
     <div class="table-wrapper">
       <table>
         <thead>
           <tr>
-            <th>方法</th>
-            <th>核心思路</th>
-            <th>关键创新</th>
-            <th>主要局限</th>
+            <th>Method</th>
+            <th>Core Idea</th>
+            <th>Key Innovation</th>
+            <th>Main Limitations</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Speculative Decoding</strong></td>
-            <td>小模型草稿 + 大模型并行验证</td>
-            <td>拒绝采样严格保持目标分布</td>
-            <td>草稿模型能力有限，加速比受接受率制约</td>
+            <td>Small model drafts + large model parallel verification</td>
+            <td>Rejection sampling strictly preserves target distribution</td>
+            <td>Limited draft model capability; speedup constrained by acceptance rate</td>
           </tr>
           <tr>
             <td><strong>EAGLE</strong></td>
-            <td>特征级自回归，复用顶层特征</td>
-            <td>树结构草稿 + 树结构验证</td>
-            <td>特征预测约束限制数据缩放收益</td>
+            <td>Feature-level autoregression, reusing top-layer features</td>
+            <td>Tree-structured drafts + tree-structured verification</td>
+            <td>Feature prediction constraint limits data scaling gains</td>
           </tr>
           <tr>
             <td><strong>EAGLE-2</strong></td>
-            <td>上下文感知动态草稿树</td>
-            <td>置信度替代接受率，动态扩展与重排序</td>
-            <td>树构建有一定开销</td>
+            <td>Context-aware dynamic draft tree</td>
+            <td>Confidence as acceptance proxy, dynamic expansion and re-ranking</td>
+            <td>Tree construction incurs some overhead</td>
           </tr>
           <tr>
             <td><strong>EAGLE-3</strong></td>
-            <td>直接 token 预测 + 训练时测试</td>
-            <td>移除特征约束，多层特征融合，发现缩放定律</td>
-            <td>需更多训练数据才能充分发挥优势</td>
+            <td>Direct token prediction + training-time test</td>
+            <td>Removes feature constraint, multi-layer fusion, discovers scaling law</td>
+            <td>Requires more training data to fully realize advantages</td>
           </tr>
           <tr>
             <td><strong>MEDUSA</strong></td>
-            <td>多解码头并行预测多个 token</td>
-            <td>候选树组合 + 拒绝采样/典型接受</td>
-            <td>典型接受不保证严格分布一致</td>
+            <td>Multi-head parallel prediction of multiple tokens</td>
+            <td>Candidate tree combination + rejection/typical acceptance</td>
+            <td>Typical acceptance does not guarantee strict distribution match</td>
           </tr>
           <tr>
             <td><strong>Kangaroo</strong></td>
-            <td>浅层子网络 + 置信度动态停止</td>
-            <td>低成本草稿 + 动态树控制</td>
-            <td>翻译任务偏弱，加速上限有限</td>
+            <td>Shallow sub-network + confidence-based dynamic stopping</td>
+            <td>Low-cost drafting + dynamic tree control</td>
+            <td>Weaker on translation tasks, limited acceleration ceiling</td>
           </tr>
           <tr>
             <td><strong>PEARL</strong></td>
-            <td>预验证 + 后验证，并行调度</td>
-            <td>草稿长度可长可短</td>
-            <td>串行等待问题，固定长度不适配难度</td>
+            <td>Pre-verify + post-verify, parallel scheduling</td>
+            <td>Draft length can be longer or shorter</td>
+            <td>Serial waiting issues, fixed length does not adapt to difficulty</td>
           </tr>
           <tr>
             <td><strong>SWIFT</strong></td>
-            <td>层跳过 + 置信度感知</td>
-            <td>无需训练，即插即用</td>
-            <td>跳层策略需要动态优化</td>
+            <td>Layer skipping + confidence awareness</td>
+            <td>Training-free, plug-and-play</td>
+            <td>Skip strategy requires dynamic optimization</td>
           </tr>
           <tr>
             <td><strong>SpecDec++</strong></td>
-            <td>MDP 建模停止决策</td>
-            <td>阈值停止策略，轻量预测头</td>
-            <td>加速幅度有限，偏方法论贡献</td>
+            <td>MDP modeling of stopping decisions</td>
+            <td>Threshold stopping policy, lightweight prediction head</td>
+            <td>Limited acceleration gains, primarily methodological</td>
           </tr>
           <tr>
             <td><strong>SEQUOIA</strong></td>
-            <td>动态规划离线构建最优树</td>
-            <td>无放回采样验证，硬件感知优化</td>
-            <td>树离线固定，位置接受假设较强</td>
+            <td>Offline DP-optimal tree construction</td>
+            <td>Sampling without replacement, hardware-aware optimization</td>
+            <td>Offline-fixed tree, strong positional acceptance assumptions</td>
           </tr>
           <tr>
             <td><strong>DSpark</strong></td>
-            <td>并行骨干 + 顺序头，半自回归</td>
-            <td>硬件感知调度器动态决定验证长度</td>
-            <td>结构较复杂，需置信度头支持</td>
+            <td>Parallel backbone + sequential head, semi-autoregressive</td>
+            <td>Hardware-aware scheduler dynamically decides verification length</td>
+            <td>Relatively complex structure, requires confidence head support</td>
           </tr>
           <tr>
             <td><strong>MTP (Meta)</strong></td>
-            <td>多 token 预测头，共享主干</td>
-            <td>训练时跨位置信息传递，推理零额外成本</td>
-            <td>收益依赖任务类型（代码/字节级最显著）</td>
+            <td>Multi-token prediction heads, shared backbone</td>
+            <td>Cross-position information transfer during training, zero extra inference cost</td>
+            <td>Gains depend on task type (most significant on code/byte-level)</td>
           </tr>
           <tr>
             <td><strong>The N-Grammys</strong></td>
-            <td>N-gram 查找表生成草稿</td>
-            <td>无需训练，零成本</td>
-            <td>依赖上下文重复模式，覆盖率有限</td>
+            <td>N-gram lookup table for draft generation</td>
+            <td>Training-free, zero-cost</td>
+            <td>Depends on context repetition patterns, limited coverage</td>
           </tr>
           <tr>
             <td><strong>FLy</strong></td>
-            <td>宽松验证，熵级门控</td>
-            <td>延迟窗口观察纠错，PLD 加速草稿器</td>
-            <td>验证逻辑较复杂，需调参</td>
+            <td>Relaxed verification, entropy-gated</td>
+            <td>Delay window for error correction, PLD accelerates drafter</td>
+            <td>Verification logic relatively complex, requires tuning</td>
           </tr>
           <tr>
             <td><strong>DiffuSpec</strong></td>
-            <td>扩散语言模型作为草稿</td>
-            <td>因果一致性路径搜索 + 自适应草稿长度</td>
-            <td>扩散模型本身推理成本较高</td>
+            <td>Diffusion language model as drafter</td>
+            <td>Causal consistency path search + adaptive draft length</td>
+            <td>Diffusion model itself has high inference cost</td>
           </tr>
         </tbody>
       </table>
@@ -1001,11 +1001,11 @@ graph TD
 
   <!-- ====== Tech Stack ====== -->
   <section>
-    <h2 class="subtitle">技术栈与引用</h2>
+    <h2 class="subtitle">Tech Stack &amp; References</h2>
     <div class="bibtex-box">
       <button class="copy-btn" type="button" onclick="copyBibtex()">Copy</button>
       <pre><code id="bibtex-entry">
-# ===== 投机采样基础 =====
+# ===== Foundational Speculative Sampling =====
 @inproceedings{leviathan2023fast,
   title     = {Fast Inference from Transformers via Speculative Decoding},
   author    = {Leviathan, Yaniv and Kalman, Matan and Matias, Yossi},
@@ -1013,7 +1013,7 @@ graph TD
   year      = {2023}
 }
 
-# ===== EAGLE 系列 =====
+# ===== EAGLE Series =====
 @inproceedings{li2024eagle,
   title     = {EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty},
   author    = {Li, Yuhui and Wei, Fangyun and Zhang, Chao and Zhang, Hongyang},
@@ -1043,7 +1043,7 @@ graph TD
   year      = {2024}
 }
 
-# ===== 其他方法 =====
+# ===== Other Methods =====
 @article{kangaroo2024,
   title     = {Kangaroo: Lossless Self-Speculative Decoding via Double Early Exiting},
   author    = {Liu, Fangcheng and others},
@@ -1114,9 +1114,9 @@ graph TD
   year      = {2024}
 }
 
-# ===== 核心公式 =====
-# 接受概率 = min(1, p(t) / p_hat(t))
-# 拒绝后从 norm(max(0, p - p_hat)) 重采样
+# ===== Core Formula =====
+# Acceptance probability = min(1, p(t) / p_hat(t))
+# Resample from norm(max(0, p - p_hat)) after rejection
       </code></pre>
     </div>
   </section>
@@ -1130,7 +1130,7 @@ graph TD
     startOnLoad: true,
     theme: 'default',
     themeVariables: {
-      fontFamily: '"Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif',
+      fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
       fontSize: '13px',
     },
     flowchart: {
